@@ -35,7 +35,7 @@ a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;o
 .follow:hover{transform:translateY(-3px);border-color:#9BE6E0;box-shadow:0 24px 44px -24px rgba(80,90,170,.55)}
 @media (prefers-reduced-motion: reduce){#top,.navlink,.theme-toggle,.btn-holo,.btn-ghost,.holo,.follow{transition:none}}
 .field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
-.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif}
+.field select,.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif}
 .field textarea{resize:vertical}
 .field input:focus-visible,.field textarea:focus-visible,.send:focus-visible,.check input:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;margin:0 0 28px;font-size:16px}
@@ -49,6 +49,11 @@ body{background:#F3F6FB}
 html:has(#theme:checked) body{background:#0D1324}
 </style>
 <link rel="stylesheet" href="cinematic.css">
+<style>
+#tabbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;padding:10px 0;z-index:2}
+#tabbar button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:600 15px 'Figtree',system-ui,sans-serif;cursor:pointer}
+#tabbar button[aria-selected="true"]{background:var(--holo);color:#1D2840}
+</style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
@@ -75,9 +80,11 @@ html:has(#theme:checked) body{background:#0D1324}
 <label class="field">Email<input name="email" type="email" autocomplete="username" required></label>
 <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button class="btn-holo send" type="submit">Log in</button>
+<button type="button" id="forgot" class="btn-ghost send" style="background:none;color:inherit;margin-left:8px">Forgot password?</button>
 </form>
 <div id="panel" hidden>
 <p><a href="gallery.html">Upload photos and videos</a> · <a href="profile.html">View profile</a></p>
+<div id="tabbar" role="tablist"></div>
 <h2>Edit profile</h2>
 <form id="edit">
 <label class="field">Name<input name="name" maxlength="80"></label>
@@ -90,8 +97,30 @@ html:has(#theme:checked) body{background:#0D1324}
 <label class="field">Profile photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <button class="btn-holo send" type="submit">Save profile</button>
 </form>
+<h2>Background</h2>
+<form id="bgform">
+<label class="field">Show behind every page<select name="bgMode"><option value="gallery">Gallery photos</option><option value="wallpaper">Wallpaper (one picture)</option><option value="live">Live wallpaper (video)</option><option value="none">Plain</option></select></label>
+<label class="field">Upload wallpaper picture<input name="wallpaper" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="field">Upload live wallpaper (MP4 or WebM, up to 50 MB)<input name="live" type="file" accept="video/mp4,video/webm"></label>
+<button class="btn-holo send" type="submit">Save background</button>
+</form>
+<h2>Home page tabs</h2>
+<form id="tabform">
+<label class="field">Tab<select name="tab"><option value="0">Places</option><option value="1">People</option><option value="2">Everyday moments</option></select></label>
+<label class="field">Title (empty keeps the original)<input name="title" maxlength="40"></label>
+<label class="field">Description<textarea name="text" rows="3" maxlength="200"></textarea></label>
+<label class="field">Add photos<input name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+<button class="btn-holo send" type="submit">Save tab</button>
+<div id="tabphotos"></div>
+</form>
 <h2>Messages</h2>
 <div id="inbox"></div>
+<h2>Password</h2>
+<form id="pwform">
+<label class="field">New password (at least 8 characters)<input name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
+<label class="field">Type it again<input name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="btn-holo send" type="submit">Change password</button>
+</form>
 <button type="button" id="logout" class="btn-ghost send" style="background:none;color:inherit">Log out</button>
 </div>
 <p id="status" role="status" style="font-weight:600"></p>
@@ -108,6 +137,7 @@ html:has(#theme:checked) body{background:#0D1324}
     try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
   });
   var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  var link = location.hash;
   var auth = document.getElementById('auth'), panel = document.getElementById('panel'), edit = document.getElementById('edit');
   var inbox = document.getElementById('inbox'), status = document.getElementById('status'), saved = {};
   var fields = ['name', 'tagline', 'about', 'details', 'plans', 'youtube', 'instagram'];
@@ -142,8 +172,113 @@ html:has(#theme:checked) body{background:#0D1324}
     if (r.error) { edit.querySelector('button').disabled = true; say('Profile did not load: ' + r.error.message); return; }
     saved = (r.data && r.data.data) || {};
     fields.forEach(function (k) { edit.elements[k].value = saved[k] || ''; });
+    bgform.elements.bgMode.value = saved.bgMode || 'gallery';
+    showTab();
     loadInbox();
   }
+  var bgform = document.getElementById('bgform'), tabform = document.getElementById('tabform');
+  async function upload(dir, file) {
+    var path = dir + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.]+/g, '-');
+    var up = await db.storage.from('media').upload(path, file);
+    if (up.error) throw up.error;
+    return db.storage.from('media').getPublicUrl(path).data.publicUrl;
+  }
+  async function persist(change) {
+    var f = await db.from('profile').select('data').eq('id', 1).maybeSingle();
+    if (f.error) throw f.error;
+    var data = Object.assign({}, f.data && f.data.data);
+    change(data);
+    var r = await db.from('profile').upsert({ id: 1, data: data });
+    if (r.error) throw r.error;
+    saved = data;
+  }
+  function showTab() {
+    var i = +tabform.elements.tab.value, t = (saved.tabs || [])[i] || {}, box = document.getElementById('tabphotos');
+    tabform.elements.title.value = t.title || '';
+    tabform.elements.text.value = t.text || '';
+    box.textContent = '';
+    db.storage.from('media').list('tabs/' + i).then(function (r) {
+      if (+tabform.elements.tab.value !== i) return;
+      box.textContent = '';
+      (r.data || []).filter(function (f) { return f.id; }).forEach(function (f) {
+        var img = document.createElement('img'), del = document.createElement('button');
+        img.src = db.storage.from('media').getPublicUrl('tabs/' + i + '/' + f.name).data.publicUrl;
+        img.width = 120;
+        del.type = 'button';
+        del.textContent = 'Delete photo';
+        del.onclick = function () {
+          if (del.textContent === 'Delete photo') { del.textContent = 'Tap again to delete'; return; }
+          db.storage.from('media').remove(['tabs/' + i + '/' + f.name]).then(showTab);
+        };
+        var p = document.createElement('p');
+        p.append(img, ' ', del);
+        box.appendChild(p);
+      });
+    });
+  }
+  tabform.elements.tab.onchange = showTab;
+  bgform.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var el = bgform.elements, mode = el.bgMode.value;
+    say('Saving…');
+    try {
+      var w = el.wallpaper.files[0] && await upload('wallpaper', el.wallpaper.files[0]);
+      var v = el.live.files[0] && await upload('wallpaper', el.live.files[0]);
+      if (mode === 'wallpaper' && !w && !saved.wallpaper) { say('Choose a wallpaper picture first.'); return; }
+      if (mode === 'live' && !v && !saved.live) { say('Choose a video first.'); return; }
+      await persist(function (d) { d.bgMode = mode; if (w) d.wallpaper = w; if (v) d.live = v; });
+      el.wallpaper.value = el.live.value = '';
+      say('Background saved.');
+    } catch (err) { say('Not saved: ' + err.message); }
+  });
+  tabform.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var el = tabform.elements, i = +el.tab.value, title = el.title.value.trim(), text = el.text.value.trim();
+    var files = Array.from(el.photos.files);
+    say('Saving…');
+    try {
+      for (var n = 0; n < files.length; n++) await upload('tabs/' + i, files[n]);
+      await persist(function (d) { var t = (d.tabs || []).slice(); for (var k = 0; k < 3; k++) t[k] = t[k] || {}; t[i] = { title: title, text: text }; d.tabs = t; });
+      el.photos.value = '';
+      showTab();
+      say('Tab saved.');
+    } catch (err) { say('Not saved: ' + err.message); }
+  });
+  var bar = document.getElementById('tabbar'), panes = [];
+  Array.from(document.querySelectorAll('#panel > h2')).forEach(function (h) {
+    var pane = document.createElement('div'), tab = document.createElement('button');
+    h.before(pane);
+    var node = h;
+    do { var next = node.nextElementSibling; pane.appendChild(node); node = next; } while (node && node.tagName !== 'H2' && node.id !== 'logout');
+    tab.type = 'button';
+    tab.setAttribute('role', 'tab');
+    tab.textContent = h.textContent.replace('Edit profile', 'Profile').replace('Home page tabs', 'Home tabs');
+    tab.onclick = function () { show(panes.indexOf(pane)); say(''); };
+    bar.appendChild(tab);
+    panes.push(pane);
+  });
+  function show(n) {
+    panes.forEach(function (p, i) { p.hidden = i !== n; bar.children[i].setAttribute('aria-selected', String(i === n)); });
+  }
+  show(/type=recovery/.test(link) ? panes.length - 1 : 0);
+  if (/type=recovery/.test(link)) say('Type your new password below.');
+  if (/error_description=/.test(link)) say('That reset link did not work or has expired. Request a new one.');
+  document.getElementById('forgot').onclick = async function () {
+    var email = auth.elements.email.value.trim();
+    if (!email) { say('Type your email first, then tap Forgot password.'); return; }
+    var r = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    say(r.error ? r.error.message : 'If that email has an account, a reset link is on its way.');
+  };
+  var pwform = document.getElementById('pwform');
+  pwform.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var el = pwform.elements;
+    if (el.pw.value !== el.pw2.value) { say('The two passwords do not match.'); return; }
+    var r = await db.auth.updateUser({ password: el.pw.value });
+    if (r.error) { say('Password not changed: ' + r.error.message); return; }
+    pwform.reset();
+    say('Password changed.');
+  });
   db.auth.getSession().then(function (r) { open(r.data.session && r.data.session.user); });
   auth.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -155,7 +290,9 @@ html:has(#theme:checked) body{background:#0D1324}
   });
   edit.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var data = Object.assign({}, saved);
+    var fresh = await db.from('profile').select('data').eq('id', 1).maybeSingle();
+    if (fresh.error) { say('Not saved: ' + fresh.error.message); return; }
+    var data = Object.assign({}, fresh.data && fresh.data.data);
     fields.forEach(function (k) { data[k] = edit.elements[k].value.trim(); });
     say('Saving…');
     var file = edit.elements.photo.files[0];

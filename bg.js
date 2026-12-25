@@ -1,17 +1,80 @@
-// One of the 8 newest gallery photos behind the page, a random pick on each visit.
+// Page background (chosen on the Owner page) and the three tabs on the home page.
 (function () {
   if (!window.supabase || !SUPABASE_URL || !SUPABASE_KEY) return;
-  var bucket = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY).storage.from('media');
-  bucket.list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } }).then(function (r) {
-    if (r.error) return;
-    var photos = r.data.filter(function (f) { return f.id && /\.(jpe?g|png|webp|gif)$/i.test(f.name); }).slice(0, 8);
-    if (!photos.length) return;
-    var pick = photos[Math.floor(Math.random() * photos.length)];
-    var layer = document.createElement('div');
-    layer.className = 'photo-bg';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.style.setProperty('--photo', 'url("' + bucket.getPublicUrl(pick.name).data.publicUrl + '")');
-    document.body.prepend(layer);
+  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var bucket = db.storage.from('media');
+  function url(p) { return bucket.getPublicUrl(p).data.publicUrl; }
+  function list(dir) {
+    return bucket.list(dir, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } }).then(function (r) {
+      return (r.data || []).filter(function (f) { return f.id && /\.(jpe?g|png|webp|gif)$/i.test(f.name); });
+    });
+  }
+  function layer(el) {
+    el.classList.add('photo-bg');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.prepend(el);
     document.body.classList.add('has-bg');
+  }
+  function image(src) {
+    var d = document.createElement('div');
+    d.style.backgroundImage = 'url("' + src + '")';
+    layer(d);
+  }
+  function tabs(saved) {
+    var cards = Array.from(document.querySelectorAll('#top>section .col'));
+    if (cards.length !== 3) return;
+    var panel = document.createElement('div');
+    panel.className = 'tab-panel';
+    panel.hidden = true;
+    cards[0].parentNode.after(panel);
+    var current = -1;
+    cards.forEach(function (card, i) {
+      var t = saved[i] || {};
+      if (t.title) card.querySelector('h3').textContent = t.title;
+      if (t.text) card.querySelector('p').textContent = t.text;
+      card.classList.add('tab');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-expanded', 'false');
+      function toggle() {
+        current = current === i ? -1 : i;
+        cards.forEach(function (c, n) { c.setAttribute('aria-expanded', String(n === current)); });
+        panel.hidden = current < 0;
+        panel.textContent = '';
+        if (current < 0) return;
+        list('tabs/' + i).then(function (files) {
+          if (current !== i) return;
+          panel.textContent = files.length ? '' : 'Photos coming soon.';
+          files.forEach(function (f) {
+            var img = document.createElement('img');
+            img.src = url('tabs/' + i + '/' + f.name);
+            img.alt = card.querySelector('h3').textContent;
+            panel.appendChild(img);
+          });
+        });
+      }
+      card.onclick = toggle;
+      card.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    });
+  }
+  db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
+    var d = (r.data && r.data.data) || {};
+    if (document.body.classList.contains('home')) tabs(d.tabs || []);
+    if (d.bgMode === 'none') return;
+    if (d.bgMode === 'live' && d.live) {
+      var v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true;
+      v.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      v.src = d.live;
+      layer(v);
+      document.body.classList.add('custom-bg');
+    } else if (d.bgMode === 'wallpaper' && d.wallpaper) {
+      image(d.wallpaper);
+      document.body.classList.add('custom-bg');
+    } else {
+      list('').then(function (p) {
+        if (p.length) image(url(p[Math.floor(Math.random() * Math.min(8, p.length))].name));
+      });
+    }
   });
 })();

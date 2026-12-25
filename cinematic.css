@@ -25,11 +25,26 @@ header nav{flex-wrap:wrap}
 
 @media (max-width:600px){header>a{font-size:32px!important}header>a svg{width:46px;height:46px}}
 
-/* Gallery photo behind every page */
-.photo-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(rgba(243,246,251,.86),rgba(243,246,251,.86)),var(--photo) center/cover no-repeat}
-html:has(#theme:checked) .photo-bg{background:linear-gradient(rgba(5,7,13,.7),rgba(5,7,13,.82)),var(--photo) center/cover no-repeat}
-.has-bg #top{background:transparent}
+/* Background chosen by the owner, shown clearly */
+.photo-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;object-fit:cover;background:center/cover no-repeat;pointer-events:none}
+.has-bg #top{background:transparent;--panel:rgba(255,255,255,.86)}
+.has-bg #top:has(#theme:checked){--panel:rgba(5,7,13,.72)}
 .has-bg:not(.home) .mesh{background:none}
+.has-bg:not(.home) main,.has-bg #top>section h2,.has-bg #top>section>div>div:not([class]),.has-bg .col,.has-bg .follow,.has-bg footer{background-color:var(--panel);border-radius:14px}
+.has-bg #top>section h2{padding:8px 16px}
+.has-bg .col,.has-bg #top>section>div>div:not([class]){padding:20px}
+.has-bg header{text-shadow:0 0 8px var(--bg)}
+.custom-bg.home .mesh{background:transparent}
+.custom-bg.home .mesh::after{background:rgba(0,0,0,.2)}
+.custom-bg #holoWrap{display:none}
+.custom-bg.home h1{margin-top:30vh!important}
+
+/* Home tabs */
+.col.tab{cursor:pointer}
+.col.tab:hover,.col.tab[aria-expanded="true"]{outline:2px solid #8F7CFF;outline-offset:4px}
+.tab-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:32px}
+.tab-panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+[hidden]{display:none!important}
 
 /* Menu layout */
 header{position:relative;row-gap:10px!important}
