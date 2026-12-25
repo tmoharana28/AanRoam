@@ -84,6 +84,7 @@ html:has(#theme:checked) body{background:#0D1324}
 <label class="field">Tagline<input name="tagline" maxlength="120"></label>
 <label class="field">About<textarea name="about" rows="4"></textarea></label>
 <label class="field">More details (one per line, such as “Home: Kolkata”)<textarea name="details" rows="4"></textarea></label>
+<label class="field">Places I want to visit (one per line, such as “Ladakh: June 2027”)<textarea name="plans" rows="4"></textarea></label>
 <label class="field">YouTube link<input name="youtube" type="url"></label>
 <label class="field">Instagram link<input name="instagram" type="url"></label>
 <label class="field">Profile photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -109,7 +110,7 @@ html:has(#theme:checked) body{background:#0D1324}
   var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   var auth = document.getElementById('auth'), panel = document.getElementById('panel'), edit = document.getElementById('edit');
   var inbox = document.getElementById('inbox'), status = document.getElementById('status'), saved = {};
-  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram'];
+  var fields = ['name', 'tagline', 'about', 'details', 'plans', 'youtube', 'instagram'];
   function say(t) { status.textContent = t; }
   if (!db) { say('Login is not available.'); return; }
   function loadInbox() {
