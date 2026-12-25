@@ -1,7 +1,7 @@
 // Page background (chosen on the Owner page) and the three tabs on the home page.
 (function () {
   if (!window.supabase || !SUPABASE_URL || !SUPABASE_KEY) return;
-  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var db = window.aanDb;
   var bucket = db.storage.from('media');
   function url(p) { return bucket.getPublicUrl(p).data.publicUrl; }
   function list(dir) {
@@ -33,6 +33,11 @@
       if (t.title) card.querySelector('h3').textContent = t.title;
       if (t.text) card.querySelector('p').textContent = t.text;
       card.classList.add('tab');
+      list('tabs/' + i).then(function (files) {
+        if (!files.length) return;
+        card.style.setProperty('--cover', 'url("' + url('tabs/' + i + '/' + files[0].name) + '")');
+        card.classList.add('covered');
+      });
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
       card.setAttribute('aria-expanded', 'false');
@@ -59,7 +64,16 @@
   }
   db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
     var d = (r.data && r.data.data) || {};
-    if (document.body.classList.contains('home')) tabs(d.tabs || []);
+    if (document.body.classList.contains('home')) {
+      tabs(d.tabs || []);
+      var next = (d.plans || '').split('\n').filter(function (l) { return l.trim(); })[0];
+      if (next) {
+        var p = document.createElement('p');
+        p.className = 'next-stop';
+        p.textContent = 'Next on my list: ' + next.trim();
+        document.querySelector('.home .mesh>section>div').appendChild(p);
+      }
+    }
     if (d.bgMode === 'none') return;
     if (d.bgMode === 'live' && d.live) {
       var v = document.createElement('video');
