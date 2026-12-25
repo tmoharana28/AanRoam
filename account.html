@@ -58,6 +58,7 @@
 <label class="field">Upload wallpaper picture<input name="wallpaper" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label class="field">Upload live wallpaper (MP4 or WebM, up to 50 MB)<input name="live" type="file" accept="video/mp4,video/webm"></label>
 <button class="btn-holo send" type="submit">Save background</button>
+<button type="button" id="bgclear" class="btn-ghost send" style="background:none;color:inherit;width:100%;margin-top:12px">Clear background images</button>
 </form>
 <h2>Home page tabs</h2>
 <form id="tabform">
@@ -186,6 +187,32 @@
       say('Background saved.');
     } catch (err) { say('Not saved: ' + err.message); }
   });
+  var bgclear = document.getElementById('bgclear');
+  bgclear.onclick = async function () {
+    if (bgclear.textContent === 'Clear background images') { bgclear.textContent = 'Tap again to clear'; return; }
+    bgclear.disabled = true;
+    say('Clearing…');
+    try {
+      await persist(function (d) { d.bgMode = 'none'; delete d.wallpaper; delete d.live; });
+      var media = db.storage.from('media');
+      while (true) {
+        var l = await media.list('wallpaper', { limit: 100 });
+        if (l.error) throw l.error;
+        var paths = l.data.filter(function (f) { return f.id; }).map(function (f) { return 'wallpaper/' + f.name; });
+        if (!paths.length) break;
+        var x = await media.remove(paths);
+        if (x.error) throw x.error;
+        if (!x.data.length) throw new Error('the files could not be deleted');
+      }
+      bgform.elements.bgMode.value = 'none';
+      bgform.elements.wallpaper.value = bgform.elements.live.value = '';
+      document.querySelectorAll('.photo-bg').forEach(function (el) { el.remove(); });
+      document.body.classList.remove('has-bg', 'custom-bg');
+      say('Background cleared.');
+    } catch (err) { say('Not cleared: ' + err.message); }
+    bgclear.disabled = false;
+    bgclear.textContent = 'Clear background images';
+  };
   tabform.addEventListener('submit', async function (e) {
     e.preventDefault();
     var el = tabform.elements, i = +el.tab.value, title = el.title.value.trim(), text = el.text.value.trim();
