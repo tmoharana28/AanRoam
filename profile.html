@@ -61,41 +61,51 @@ html:has(#theme:checked) body{background:#0D1324}
 <a class="navlink" href="profile.html" aria-current="page">Profile</a>
 <a class="navlink" href="gallery.html">Gallery</a>
 <a class="navlink" href="contact.html">Contact</a>
-<a class="navlink" href="account.html">Account</a>
+<a class="navlink" href="account.html">Owner login</a>
 <input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
 <script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
 <label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
 </nav>
 </header>
 <main style="max-width:960px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 88px">
-<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
-<div role="img" aria-label="Aan’s initial" style="width:168px;height:168px;border-radius:50%;background:var(--holo);color:#1D2840;display:flex;align-items:center;justify-content:center;font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.1;letter-spacing:-0.02em;font-size:80px">A</div>
-<div style="flex:1 1 320px;min-width:0">
-<h1 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.1;letter-spacing:-0.02em;font-size:clamp(44px,6vw,72px)">Aan</h1>
-<p style="margin:8px 0 0;font-size:21px;color:var(--muted)">Travel filmmaker, just getting started</p>
-</div>
-</div>
-<p style="margin:40px 0 32px;max-width:640px;font-size:21px">The idea is simple: live life fully and capture all of it, the places I go, the people I meet and the days in between. The first film is coming soon.</p>
+<div id="photo" style="width:168px;height:168px;border-radius:50%;background:var(--holo);background-size:cover;background-position:center"></div>
+<h1 id="name" style="margin:24px 0 0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.15;font-size:clamp(44px,6vw,72px)">Aan</h1>
+<p id="tagline" style="margin:8px 0 0;font-size:21px;color:var(--muted)">Travel filmmaker</p>
+<p id="about" style="margin:32px 0;max-width:640px;font-size:21px;white-space:pre-line">Life is a journey, and I’m filming it.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn-holo" href="https://www.youtube.com/@AanRoams">Watch on YouTube</a>
-<a class="btn-ghost" href="https://www.instagram.com/aanroams">Follow on Instagram</a>
+<a class="btn-holo" id="youtube" href="https://www.youtube.com/@AanRoams">YouTube</a>
+<a class="btn-ghost" id="instagram" href="https://www.instagram.com/aanroams">Instagram</a>
 <a class="btn-ghost" href="contact.html">Contact me</a>
 </div>
-<h2 style="margin:72px 0 32px;font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.1;letter-spacing:-0.02em;font-size:clamp(32px,4.4vw,44px)">What I film</h2>
-<div style="display:flex;flex-wrap:wrap;gap:32px">
-<div class="col" style="flex:1 1 260px;min-width:0"><h3 style="margin:0 0 6px;font-size:22px">Places</h3><p style="margin:0;color:var(--muted)">Streets, stations, viewpoints and the roads in between.</p></div>
-<div class="col" style="flex:1 1 260px;min-width:0"><h3 style="margin:0 0 6px;font-size:22px">People</h3><p style="margin:0;color:var(--muted)">The ones I meet along the way, and the stories they carry.</p></div>
-<div class="col" style="flex:1 1 260px;min-width:0"><h3 style="margin:0 0 6px;font-size:22px">Everyday moments</h3><p style="margin:0;color:var(--muted)">Quiet mornings, long walks and small details.</p></div>
-</div>
+<div id="details" style="margin-top:56px;max-width:640px"></div>
 </main>
 <footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
 </div>
 </div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
   var box = document.getElementById('theme');
   box.addEventListener('change', function () {
     try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
+  });
+  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  if (!db) return;
+  function el(id) { return document.getElementById(id); }
+  db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
+    var d = r.data && r.data.data;
+    if (!d) return;
+    ['name', 'tagline', 'about'].forEach(function (k) { if (d[k]) el(k).textContent = d[k]; });
+    ['youtube', 'instagram'].forEach(function (k) { if (/^https:\/\//.test(d[k] || '')) el(k).href = d[k]; });
+    if (d.photo) el('photo').style.backgroundImage = 'url("' + encodeURI(d.photo) + '")';
+    (d.details || '').split('\n').forEach(function (line) {
+      if (!line.trim()) return;
+      var p = document.createElement('p');
+      p.className = 'col';
+      p.textContent = line;
+      el('details').appendChild(p);
+    });
   });
 })();
 </script>

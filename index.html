@@ -39,6 +39,13 @@ a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;o
 body{background:#F3F6FB}
 html:has(#theme:checked) body{background:#0D1324}
 </style>
+<style>
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.2s,transform 6s linear}
+.slide.on{opacity:1;transform:scale(1.08)}
+.holo.has-photos::after{display:none}
+.pause{position:absolute;right:14px;bottom:14px;z-index:2;padding:7px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.85);color:#1D2840;font:600 14px 'Figtree',system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.slide,.slide.on{transition:none;transform:none}}
+</style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
@@ -53,7 +60,7 @@ html:has(#theme:checked) body{background:#0D1324}
 <a class="navlink" href="profile.html">Profile</a>
 <a class="navlink" href="gallery.html">Gallery</a>
 <a class="navlink" href="contact.html">Contact</a>
-<a class="navlink" href="account.html">Account</a>
+<a class="navlink" href="account.html">Owner login</a>
 <input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
 <script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
 <label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
@@ -163,6 +170,46 @@ html:has(#theme:checked) body{background:#0D1324}
     tilt(x, y);
   });
   wrap.addEventListener('pointerleave', function () { tilt(50, 50); });
+})();
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  if (!window.supabase || !SUPABASE_URL || !SUPABASE_KEY) return;
+  var bucket = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY).storage.from('media');
+  var card = document.getElementById('holo');
+  bucket.list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } }).then(function (r) {
+    if (r.error) return;
+    var photos = r.data.filter(function (f) { return f.id && /\.(jpe?g|png|webp|gif)$/i.test(f.name); }).slice(0, 8);
+    if (!photos.length) return;
+    var slides = photos.map(function (f) {
+      var img = document.createElement('img');
+      img.className = 'slide';
+      img.alt = 'Photo from Aan Roams';
+      img.src = bucket.getPublicUrl(f.name).data.publicUrl;
+      return img;
+    });
+    card.textContent = '';
+    card.classList.add('has-photos');
+    slides.forEach(function (img) { card.appendChild(img); });
+    var i = 0;
+    slides[0].classList.add('on');
+    if (slides.length < 2) return;
+    var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pause';
+    button.textContent = paused ? 'Play' : 'Pause';
+    button.onclick = function () { paused = !paused; button.textContent = paused ? 'Play' : 'Pause'; };
+    card.appendChild(button);
+    setInterval(function () {
+      if (paused) return;
+      slides[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('on');
+    }, 4500);
+  });
 })();
 </script>
 </body>
