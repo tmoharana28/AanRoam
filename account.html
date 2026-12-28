@@ -8,24 +8,75 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23BDB4FF%22/%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%239BE6E0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23FFD3C4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F5C2E7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2222%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M11.5%2031.5%20L22%2011.5%20L32.5%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%231D2840%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M14.8%2025.3%20C19%2021.5%2C%2024.5%2029.5%2C%2029.2%2025.3%22%20fill%3D%22none%22%20stroke%3D%22%231D2840%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<style>
+body{margin:0}
+#top{--bg:#F3F6FB;--text:#1D2840;--muted:#44526E;--line:rgba(29,40,64,.3);--glass:rgba(255,255,255,.6);--holo:linear-gradient(115deg,#BDB4FF 0%,#9BE6E0 25%,#FFD3C4 50%,#BCE0FF 75%,#F5C2E7 100%);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(189,180,255,.5),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(155,230,224,.5),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,211,196,.45),transparent 70%);--band:linear-gradient(180deg,rgba(189,180,255,0),rgba(189,180,255,.24));background:var(--bg);color:var(--text);transition:background .4s,color .4s}
+#top:has(#theme:checked){--bg:#0D1324;--text:#E6ECF8;--muted:#AAB7D4;--line:rgba(230,236,248,.4);--glass:rgba(255,255,255,.06);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(130,115,255,.3),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(60,200,200,.22),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,150,130,.18),transparent 70%);--band:linear-gradient(180deg,rgba(130,115,255,0),rgba(130,115,255,.16))}
+a{color:inherit}
+a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;outline-offset:4px}
+.mesh{background:var(--mesh)}
+.navlink{display:inline-block;padding:12px 6px;text-decoration:none;font-weight:600;font-size:16px;background-image:linear-gradient(#8F7CFF,#8F7CFF);background-repeat:no-repeat;background-position:6px calc(100% - 8px);background-size:0 2px;transition:background-size .25s}
+.navlink:hover{background-size:calc(100% - 12px) 2px}
+.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
+.theme-toggle:hover{background:var(--glass)}
+.to-dark,.to-light{align-items:center;gap:8px}
+.to-dark{display:inline-flex}
+.to-light{display:none}
+#top:has(#theme:checked) .to-dark{display:none}
+#top:has(#theme:checked) .to-light{display:inline-flex}
+.btn-holo{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#1D2840;background:var(--holo);background-size:220% 220%;background-position:0 50%;transition:background-position .7s,transform .2s}
+.btn-holo:hover{background-position:100% 50%;transform:translateY(-2px)}
+.btn-ghost{display:inline-block;padding:14px 30px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
+.btn-ghost:hover{background:var(--glass);transform:translateY(-2px)}
+.holo{position:relative;aspect-ratio:16 / 9;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 34px 60px -26px rgba(70,80,160,.5);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--holo);background-size:100% 100%,220% 220%;background-position:0 0,var(--mx) var(--my);transition:transform .25s ease-out}
+.holo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.24) 7px 8px);mix-blend-mode:overlay;opacity:.75}
+.col{border-top:2px solid transparent;border-image:var(--holo) 1;padding-top:26px}
+.follow{display:block;box-sizing:border-box;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--glass);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+.follow:hover{transform:translateY(-3px);border-color:#9BE6E0;box-shadow:0 24px 44px -24px rgba(80,90,170,.55)}
+@media (prefers-reduced-motion: reduce){#top,.navlink,.theme-toggle,.btn-holo,.btn-ghost,.holo,.follow{transition:none}}
+.field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
+.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif}
+.field textarea{resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible,.send:focus-visible,.check input:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 28px;font-size:16px}
+.check input{width:18px;height:18px;margin:4px 0 0;accent-color:#8F7CFF}
+.send{border:0;cursor:pointer;font-family:inherit}
+.send:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
+</style>
+<style>
+body{background:#F3F6FB}
+html:has(#theme:checked) body{background:#0D1324}
+</style>
+<style>.ico{width:26px;height:26px;display:inline-block;vertical-align:middle}</style>
+<style>
+.menu{position:relative}
+.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:" ▾"}
+.menu[open] summary::after{content:" ▴"}
+.menu summary:focus-visible{outline:3px solid #8F7CFF;outline-offset:3px}
+.panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:200px;padding:8px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 18px 40px rgba(29,40,64,.2)}
+</style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
 
 <div class="mesh" style="min-height:100vh">
-<header style="max-width:1600px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<header style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
 <a href="index.html" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">
 <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><defs><linearGradient id="aanLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB4FF"></stop><stop offset="0.35" stop-color="#9BE6E0"></stop><stop offset="0.7" stop-color="#FFD3C4"></stop><stop offset="1" stop-color="#F5C2E7"></stop></linearGradient></defs><circle cx="22" cy="22" r="22" fill="url(#aanLogoGrad)"></circle><path d="M11.5 31.5 L22 11.5 L32.5 31.5" fill="none" stroke="#1D2840" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.8 25.3 C19 21.5, 24.5 29.5, 29.2 25.3" fill="none" stroke="#1D2840" stroke-width="3"></path></svg>Aan Roams</a>
 <nav style="display:flex;align-items:center;gap:18px">
-<a class="navlink" href="https://www.youtube.com/@AanRoams">YouTube</a>
-<a class="navlink" href="https://www.instagram.com/aanroams">Instagram</a>
+<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+<details class="menu"><summary>Menu</summary><div class="panel">
 <a class="navlink" href="profile.html">Profile</a>
 <a class="navlink" href="gallery.html">Gallery</a>
 <a class="navlink" href="contact.html">Contact</a>
 <a class="navlink" href="account.html" aria-current="page">Owner login</a>
+</div></details>
 <input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
-<script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s!=='light'}catch(e){}</script>
+<script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
 <label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
 </nav>
 </header>
@@ -35,65 +86,41 @@
 <label class="field">Email<input name="email" type="email" autocomplete="username" required></label>
 <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button class="btn-holo send" type="submit">Log in</button>
-<button type="button" id="forgot" class="btn-ghost send" style="background:none;color:inherit;margin-left:8px">Forgot password?</button>
 </form>
 <div id="panel" hidden>
 <p><a href="gallery.html">Upload photos and videos</a> · <a href="profile.html">View profile</a></p>
-<div id="tabbar" role="tablist"></div>
 <h2>Edit profile</h2>
 <form id="edit">
 <label class="field">Name<input name="name" maxlength="80"></label>
 <label class="field">Tagline<input name="tagline" maxlength="120"></label>
 <label class="field">About<textarea name="about" rows="4"></textarea></label>
 <label class="field">More details (one per line, such as “Home: Kolkata”)<textarea name="details" rows="4"></textarea></label>
-<label class="field">Places I want to visit (one per line, such as “Ladakh: June 2027”)<textarea name="plans" rows="4"></textarea></label>
 <label class="field">YouTube link<input name="youtube" type="url"></label>
 <label class="field">Instagram link<input name="instagram" type="url"></label>
 <label class="field">Profile photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <button class="btn-holo send" type="submit">Save profile</button>
 </form>
-<h2>Background</h2>
-<form id="bgform">
-<label class="field">Show behind every page<select name="bgMode"><option value="gallery">Gallery photos</option><option value="wallpaper">Wallpaper (one picture)</option><option value="live">Live wallpaper (video)</option><option value="none">Plain</option></select></label>
-<label class="field">Upload wallpaper picture<input name="wallpaper" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<label class="field">Upload live wallpaper (MP4 or WebM, up to 50 MB)<input name="live" type="file" accept="video/mp4,video/webm"></label>
-<button class="btn-holo send" type="submit">Save background</button>
-<button type="button" id="bgclear" class="btn-ghost send" style="background:none;color:inherit;width:100%;margin-top:12px">Clear background images</button>
-</form>
-<h2>Home page tabs</h2>
-<form id="tabform">
-<label class="field">Tab<select name="tab"><option value="0">Places</option><option value="1">People</option><option value="2">Everyday moments</option></select></label>
-<label class="field">Title (empty keeps the original)<input name="title" maxlength="40"></label>
-<label class="field">Description<textarea name="text" rows="3" maxlength="200"></textarea></label>
-<label class="field">Add photos<input name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
-<button class="btn-holo send" type="submit">Save tab</button>
-<div id="tabphotos"></div>
-</form>
 <h2>Messages</h2>
 <div id="inbox"></div>
-<h2>Password</h2>
-<form id="pwform">
-<label class="field">New password (at least 8 characters)<input name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
-<label class="field">Type it again<input name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
-<button class="btn-holo send" type="submit">Change password</button>
-</form>
 <button type="button" id="logout" class="btn-ghost send" style="background:none;color:inherit">Log out</button>
 </div>
 <p id="status" role="status" style="font-weight:600"></p>
 </main>
-<footer style="max-width:1600px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
+<footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
 </div>
 </div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="app.js"></script>
 <script>
 (function () {
-  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.aanDb : null;
-  var link = location.hash;
+  var box = document.getElementById('theme');
+  box.addEventListener('change', function () {
+    try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
+  });
+  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   var auth = document.getElementById('auth'), panel = document.getElementById('panel'), edit = document.getElementById('edit');
   var inbox = document.getElementById('inbox'), status = document.getElementById('status'), saved = {};
-  var fields = ['name', 'tagline', 'about', 'details', 'plans', 'youtube', 'instagram'];
+  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram'];
   function say(t) { status.textContent = t; }
   if (!db) { say('Login is not available.'); return; }
   function loadInbox() {
@@ -109,10 +136,7 @@
         del.textContent = 'Delete message';
         del.onclick = function () {
           if (del.textContent === 'Delete message') { del.textContent = 'Tap again to delete'; return; }
-          db.from('messages').delete().eq('id', m.id).then(function (x) {
-            if (x.error) { say('Not deleted: ' + x.error.message); return; }
-            loadInbox();
-          });
+          db.from('messages').delete().eq('id', m.id).then(loadInbox);
         };
         item.append(p, del);
         inbox.appendChild(item);
@@ -128,139 +152,8 @@
     if (r.error) { edit.querySelector('button').disabled = true; say('Profile did not load: ' + r.error.message); return; }
     saved = (r.data && r.data.data) || {};
     fields.forEach(function (k) { edit.elements[k].value = saved[k] || ''; });
-    bgform.elements.bgMode.value = saved.bgMode || 'gallery';
-    showTab();
     loadInbox();
   }
-  var bgform = document.getElementById('bgform'), tabform = document.getElementById('tabform');
-  async function upload(dir, file) {
-    var path = dir + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.]+/g, '-');
-    var up = await aanUpload(path, file);
-    if (up.error) throw up.error;
-    return db.storage.from('media').getPublicUrl(path).data.publicUrl;
-  }
-  async function persist(change) {
-    var f = await db.from('profile').select('data').eq('id', 1).maybeSingle();
-    if (f.error) throw f.error;
-    var data = Object.assign({}, f.data && f.data.data);
-    change(data);
-    var r = await db.from('profile').upsert({ id: 1, data: data });
-    if (r.error) throw r.error;
-    saved = data;
-  }
-  function showTab() {
-    var i = +tabform.elements.tab.value, t = (saved.tabs || [])[i] || {}, box = document.getElementById('tabphotos');
-    tabform.elements.title.value = t.title || '';
-    tabform.elements.text.value = t.text || '';
-    box.textContent = '';
-    db.storage.from('media').list('tabs/' + i).then(function (r) {
-      if (+tabform.elements.tab.value !== i) return;
-      box.textContent = '';
-      (r.data || []).filter(function (f) { return f.id; }).forEach(function (f) {
-        var img = document.createElement('img'), del = document.createElement('button');
-        img.src = db.storage.from('media').getPublicUrl('tabs/' + i + '/' + f.name).data.publicUrl;
-        img.width = 120;
-        del.type = 'button';
-        del.textContent = 'Delete photo';
-        del.onclick = function () {
-          if (del.textContent === 'Delete photo') { del.textContent = 'Tap again to delete'; return; }
-          db.storage.from('media').remove(['tabs/' + i + '/' + f.name]).then(showTab);
-        };
-        var p = document.createElement('p');
-        p.append(img, ' ', del);
-        box.appendChild(p);
-      });
-    });
-  }
-  tabform.elements.tab.onchange = showTab;
-  bgform.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var el = bgform.elements, mode = el.bgMode.value;
-    say('Saving…');
-    try {
-      var w = el.wallpaper.files[0] && await upload('wallpaper', el.wallpaper.files[0]);
-      var v = el.live.files[0] && await upload('wallpaper', el.live.files[0]);
-      if (mode === 'wallpaper' && !w && !saved.wallpaper) { say('Choose a wallpaper picture first.'); return; }
-      if (mode === 'live' && !v && !saved.live) { say('Choose a video first.'); return; }
-      await persist(function (d) { d.bgMode = mode; if (w) d.wallpaper = w; if (v) d.live = v; });
-      el.wallpaper.value = el.live.value = '';
-      say('Background saved.');
-    } catch (err) { say('Not saved: ' + err.message); }
-  });
-  var bgclear = document.getElementById('bgclear');
-  bgclear.onclick = async function () {
-    if (bgclear.textContent === 'Clear background images') { bgclear.textContent = 'Tap again to clear'; return; }
-    bgclear.disabled = true;
-    say('Clearing…');
-    try {
-      await persist(function (d) { d.bgMode = 'none'; delete d.wallpaper; delete d.live; });
-      var media = db.storage.from('media');
-      while (true) {
-        var l = await media.list('wallpaper', { limit: 100 });
-        if (l.error) throw l.error;
-        var paths = l.data.filter(function (f) { return f.id; }).map(function (f) { return 'wallpaper/' + f.name; });
-        if (!paths.length) break;
-        var x = await media.remove(paths);
-        if (x.error) throw x.error;
-        if (!x.data.length) throw new Error('the files could not be deleted');
-      }
-      bgform.elements.bgMode.value = 'none';
-      bgform.elements.wallpaper.value = bgform.elements.live.value = '';
-      document.querySelectorAll('.photo-bg').forEach(function (el) { el.remove(); });
-      document.body.classList.remove('has-bg', 'custom-bg');
-      say('Background cleared.');
-    } catch (err) { say('Not cleared: ' + err.message); }
-    bgclear.disabled = false;
-    bgclear.textContent = 'Clear background images';
-  };
-  tabform.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var el = tabform.elements, i = +el.tab.value, title = el.title.value.trim(), text = el.text.value.trim();
-    var files = Array.from(el.photos.files);
-    say('Saving…');
-    try {
-      for (var n = 0; n < files.length; n++) await upload('tabs/' + i, files[n]);
-      await persist(function (d) { var t = (d.tabs || []).slice(); for (var k = 0; k < 3; k++) t[k] = t[k] || {}; t[i] = { title: title, text: text }; d.tabs = t; });
-      el.photos.value = '';
-      showTab();
-      say('Tab saved.');
-    } catch (err) { say('Not saved: ' + err.message); }
-  });
-  var bar = document.getElementById('tabbar'), panes = [];
-  Array.from(document.querySelectorAll('#panel > h2')).forEach(function (h) {
-    var pane = document.createElement('div'), tab = document.createElement('button');
-    h.before(pane);
-    var node = h;
-    do { var next = node.nextElementSibling; pane.appendChild(node); node = next; } while (node && node.tagName !== 'H2' && node.id !== 'logout');
-    tab.type = 'button';
-    tab.setAttribute('role', 'tab');
-    tab.textContent = h.textContent.replace('Edit profile', 'Profile').replace('Home page tabs', 'Home tabs');
-    tab.onclick = function () { show(panes.indexOf(pane)); say(''); };
-    bar.appendChild(tab);
-    panes.push(pane);
-  });
-  function show(n) {
-    panes.forEach(function (p, i) { p.hidden = i !== n; bar.children[i].setAttribute('aria-selected', String(i === n)); });
-  }
-  show(/type=recovery/.test(link) ? panes.length - 1 : 0);
-  if (/type=recovery/.test(link)) say('Type your new password below.');
-  if (/error_description=/.test(link)) say('That reset link did not work or has expired. Request a new one.');
-  document.getElementById('forgot').onclick = async function () {
-    var email = auth.elements.email.value.trim();
-    if (!email) { say('Type your email first, then tap Forgot password.'); return; }
-    var r = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    say(r.error ? r.error.message : 'If that email has an account, a reset link is on its way.');
-  };
-  var pwform = document.getElementById('pwform');
-  pwform.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var el = pwform.elements;
-    if (el.pw.value !== el.pw2.value) { say('The two passwords do not match.'); return; }
-    var r = await db.auth.updateUser({ password: el.pw.value });
-    if (r.error) { say('Password not changed: ' + r.error.message); return; }
-    pwform.reset();
-    say('Password changed.');
-  });
   db.auth.getSession().then(function (r) { open(r.data.session && r.data.session.user); });
   auth.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -272,15 +165,13 @@
   });
   edit.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var fresh = await db.from('profile').select('data').eq('id', 1).maybeSingle();
-    if (fresh.error) { say('Not saved: ' + fresh.error.message); return; }
-    var data = Object.assign({}, fresh.data && fresh.data.data);
+    var data = Object.assign({}, saved);
     fields.forEach(function (k) { data[k] = edit.elements[k].value.trim(); });
     say('Saving…');
     var file = edit.elements.photo.files[0];
     if (file) {
       var path = 'profile/' + Date.now() + '.' + file.type.split('/')[1];
-      var up = await aanUpload(path, file);
+      var up = await db.storage.from('media').upload(path, file);
       if (up.error) { say('Photo not uploaded: ' + up.error.message); return; }
       data.photo = db.storage.from('media').getPublicUrl(path).data.publicUrl;
     }
@@ -291,6 +182,15 @@
     say('Profile saved.');
   });
   document.getElementById('logout').onclick = function () { db.auth.signOut().then(function () { location.reload(); }); };
+})();
+</script>
+<script>
+(function () {
+  var menu = document.querySelector('.menu');
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
 })();
 </script>
 <script src="bg.js"></script>
