@@ -85,6 +85,7 @@ html:has(#theme:checked) body{background:#0D1324}
 <h1 style="margin:0 0 28px;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:48px;line-height:1.1">Gallery</h1>
 <form id="upload" hidden style="max-width:560px;margin-bottom:32px">
 <label class="field">Photos or videos (up to 50 MB each)<input name="files" type="file" multiple required accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label>
+<label class="field">Also show on a story page<select name="topic" style="display:block;margin-top:6px;padding:10px;font:inherit"><option value="">None</option><option value="places">Places</option><option value="people">People</option><option value="moments">Everyday moments</option></select></label>
 <button class="btn-holo send" type="submit">Upload</button>
 </form>
 <p id="status" role="status" style="font-weight:600"></p>
@@ -157,7 +158,7 @@ html:has(#theme:checked) body{background:#0D1324}
       var file = list[i];
       say('Uploading ' + (i + 1) + ' of ' + list.length + '…');
       if (file.size > 50 * 1024 * 1024) { failed.push(file.name + ' is over 50 MB'); continue; }
-      var safe = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.]+/g, '-');
+      var safe = (form.elements.topic.value ? form.elements.topic.value + '_' : '') + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.]+/g, '-');
       var r = await bucket.upload(safe, file);
       if (r.error) failed.push(file.name + ': ' + r.error.message);
     }

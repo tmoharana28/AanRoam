@@ -99,6 +99,9 @@ html:has(#theme:checked) body{background:#0D1324}
 <label class="field">YouTube link<input name="youtube" type="url"></label>
 <label class="field">Instagram link<input name="instagram" type="url"></label>
 <label class="field">Profile photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="field">Story: Places<textarea name="story_places" rows="6"></textarea></label>
+<label class="field">Story: People<textarea name="story_people" rows="6"></textarea></label>
+<label class="field">Story: Everyday moments<textarea name="story_moments" rows="6"></textarea></label>
 <button class="btn-holo send" type="submit">Save profile</button>
 </form>
 <h2>Messages</h2>
@@ -121,7 +124,7 @@ html:has(#theme:checked) body{background:#0D1324}
   var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   var auth = document.getElementById('auth'), panel = document.getElementById('panel'), edit = document.getElementById('edit');
   var inbox = document.getElementById('inbox'), status = document.getElementById('status'), saved = {};
-  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram'];
+  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram', 'story_places', 'story_people', 'story_moments'];
   function say(t) { status.textContent = t; }
   if (!db) { say('Login is not available.'); return; }
   function loadInbox() {
