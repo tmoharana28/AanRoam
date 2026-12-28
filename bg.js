@@ -4,8 +4,12 @@
   var theme = 'Off';
   var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:10;pointer-events:none';
-  document.body.append(canvas);
+  canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none';
+  var root = document.getElementById('top') || document.body;
+  var css = document.createElement('style');
+  css.textContent = '#top{position:relative;isolation:isolate;min-height:100vh;background:var(--mesh),var(--bg)!important}#top .mesh,#top section{background:transparent!important}';
+  document.head.appendChild(css);
+  root.appendChild(canvas);
   var w, h, dots = [], frame;
   function size() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
   function make() {

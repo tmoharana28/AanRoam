@@ -65,6 +65,7 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
 #top:has(#theme:checked) header .brand{background-image:linear-gradient(100deg,#BDB4FF,#9BE6E0,#FFD3C4,#BDB4FF)}
 @media (prefers-reduced-motion: no-preference){header .brand{animation:shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}}
 </style>
+<style>#viewer{padding:0;border:0;border-radius:20px;width:min(1000px,94vw);max-height:94vh;background:var(--bg);color:var(--text)}#viewer::backdrop{background:rgba(5,8,20,.8)}</style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
@@ -96,6 +97,32 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
 <p id="status" role="status" style="font-weight:600"></p>
 <div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px"></div>
 </main>
+<dialog id="viewer" aria-label="Photo viewer">
+<div style="padding:16px;text-align:center">
+<div id="stage" style="overflow:auto;height:60vh"><img id="big" alt="Enlarged photo" style="display:block;margin:0 auto"></div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+<button id="zout" aria-label="Zoom out" class="btn-ghost send" type="button" style="background:none;color:inherit;padding:6px 18px">−</button>
+<button id="zfit" class="btn-ghost send" type="button" style="background:none;color:inherit;padding:6px 18px">Fit</button>
+<button id="zin" aria-label="Zoom in" class="btn-ghost send" type="button" style="background:none;color:inherit;padding:6px 18px">+</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px">
+<label>Size <select id="size" style="font:inherit;padding:8px"></select></label>
+<button type="button" id="save" class="btn-holo send">Download</button>
+<button type="button" id="close" class="btn-ghost send" style="background:none;color:inherit">Close</button>
+</div>
+<p id="note" role="status" style="margin:8px 0 0"></p>
+<div style="max-width:560px;margin:16px auto 0;text-align:left">
+<h2 style="font-size:22px">Comments</h2>
+<div id="comments"></div>
+<form id="say">
+<label class="field">Your name<input name="who" maxlength="60" required></label>
+<label class="field">Comment<textarea name="text" rows="3" maxlength="500" required></textarea></label>
+<button class="btn-holo send" type="submit">Post comment</button>
+<p id="cnote" role="status"></p>
+</form>
+</div>
+</div>
+</dialog>
 <footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
 </div>
 </div>
@@ -115,6 +142,112 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
   if (!SUPABASE_URL || !SUPABASE_KEY || !window.supabase) { say('The gallery is not available yet.'); return; }
   var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   var bucket = db.storage.from('media');
+  var dialog = document.getElementById('viewer'), big = document.getElementById('big'), size = document.getElementById('size');
+  var save = document.getElementById('save'), note = document.getElementById('note'), current = null;
+  function showPhoto(url, name) {
+    var item = current = { name: name.replace(/^([a-z]+_)?\d+-/, '') };
+    big.src = url;
+    size.length = 0;
+    size.disabled = save.disabled = true;
+    note.textContent = 'Loading…';
+    dialog.showModal();
+    zoom = 1;
+    photo = name;
+    document.getElementById('say').elements.text.value = '';
+    cnote.textContent = '';
+    loadComments();
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (blob) {
+      return createImageBitmap(blob).then(function (bmp) {
+        if (current !== item) return;
+        item.blob = blob;
+        item.bmp = bmp;
+        var long = Math.max(bmp.width, bmp.height);
+        size.add(new Option('Original (' + bmp.width + ' × ' + bmp.height + ')', long));
+        if (blob.type !== 'image/gif') [2560, 1920, 1280, 640].forEach(function (n) {
+          if (n < long) size.add(new Option(Math.round(bmp.width * n / long) + ' × ' + Math.round(bmp.height * n / long), n));
+        });
+        size.disabled = save.disabled = false;
+        note.textContent = '';
+      });
+    }).catch(function () { note.textContent = 'This photo could not be prepared for download.'; });
+  }
+  function give(blob, name) {
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+  }
+  save.onclick = function () {
+    var item = current, long = Math.max(item.bmp.width, item.bmp.height), n = Number(size.value);
+    if (n === long) { give(item.blob, item.name); return; }
+    var c = document.createElement('canvas');
+    c.width = Math.round(item.bmp.width * n / long);
+    c.height = Math.round(item.bmp.height * n / long);
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(item.bmp, 0, 0, c.width, c.height);
+    c.toBlob(function (out) {
+      if (out) give(out, item.name.replace(/\.[^.]+$/, '') + '-' + c.width + 'x' + c.height + '.jpg');
+      else note.textContent = 'Could not resize. Try the original size.';
+    }, 'image/jpeg', 0.92);
+  };
+  document.getElementById('close').onclick = function () { dialog.close(); };
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  var stage = document.getElementById('stage'), zoom = 1, photo = '';
+  var list = document.getElementById('comments'), form2 = document.getElementById('say'), cnote = document.getElementById('cnote');
+  function applyZoom() {
+    if (!big.naturalWidth) return;
+    var fit = Math.min(stage.clientWidth / big.naturalWidth, stage.clientHeight / big.naturalHeight);
+    big.style.width = Math.floor(big.naturalWidth * fit * zoom) + 'px';
+    big.style.cursor = zoom > 1 ? 'zoom-out' : 'zoom-in';
+  }
+  function setZoom(z) { zoom = Math.min(5, Math.max(1, z)); applyZoom(); }
+  big.onload = applyZoom;
+  big.ondblclick = function () { setZoom(zoom > 1 ? 1 : 2.5); };
+  document.getElementById('zin').onclick = function () { setZoom(zoom + 0.5); };
+  document.getElementById('zout').onclick = function () { setZoom(zoom - 0.5); };
+  document.getElementById('zfit').onclick = function () { setZoom(1); };
+  stage.addEventListener('wheel', function (e) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 0.25 : -0.25)); }, { passive: false });
+  function loadComments() {
+    var key = photo;
+    list.textContent = 'Loading…';
+    db.from('comments').select('*').eq('photo', key).order('created_at').limit(200).then(function (r) {
+      if (key !== photo) return;
+      if (r.error) { list.textContent = 'Comments are not available yet.'; return; }
+      list.textContent = r.data.length ? '' : 'No comments yet.';
+      r.data.forEach(function (c) {
+        var p = document.createElement('p');
+        p.style.cssText = 'white-space:pre-line;overflow-wrap:anywhere';
+        p.textContent = c.name + ', ' + new Date(c.created_at).toLocaleDateString() + '\n' + c.comment;
+        if (owner) {
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = 'Delete comment';
+          del.style.cssText = 'display:block';
+          del.onclick = function () { db.from('comments').delete().eq('id', c.id).then(loadComments); };
+          p.appendChild(del);
+        }
+        list.appendChild(p);
+      });
+    });
+  }
+  form2.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form2.querySelector('button');
+    button.disabled = true;
+    db.from('comments').insert({ photo: photo, name: form2.elements.who.value.trim(), comment: form2.elements.text.value.trim() }).then(function (r) {
+      button.disabled = false;
+      if (r.error) { cnote.textContent = 'Your comment was not posted.'; return; }
+      form2.elements.text.value = '';
+      cnote.textContent = 'Comment posted.';
+      loadComments();
+    });
+  });
   function load() {
     bucket.list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } }).then(function (r) {
       if (r.error) { say('The gallery did not load: ' + r.error.message); return; }
@@ -129,6 +262,19 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
         el.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:18px;background:var(--glass)';
         var box = document.createElement('div');
         box.appendChild(el);
+        if (!video) {
+          var url = el.src;
+          var open = function () { showPhoto(url, f.name); };
+          el.style.cursor = 'zoom-in';
+          el.onclick = open;
+          var get = document.createElement('button');
+          get.type = 'button';
+          get.textContent = 'Download';
+          get.className = 'btn-ghost send';
+          get.style.cssText = 'margin:8px 8px 0 0;padding:8px 18px;background:none;color:inherit';
+          get.onclick = open;
+          box.appendChild(get);
+        }
         if (owner) {
           var del = document.createElement('button');
           del.type = 'button';
