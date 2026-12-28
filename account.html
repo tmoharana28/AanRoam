@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owner area | Aan Roams</title>
 <meta name="description" content="Owner login for Aan Roams.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23BDB4FF%22/%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%239BE6E0%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23FFD3C4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F5C2E7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2222%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M11.5%2031.5%20L22%2011.5%20L32.5%2031.5%22%20fill%3D%22none%22%20stroke%3D%22%231D2840%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M14.8%2025.3%20C19%2021.5%2C%2024.5%2029.5%2C%2029.2%2025.3%22%20fill%3D%22none%22%20stroke%3D%22%231D2840%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -59,14 +59,41 @@ html:has(#theme:checked) body{background:#0D1324}
 .panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:200px;padding:8px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 18px 40px rgba(29,40,64,.2)}
 </style>
 <style>header{position:relative;z-index:20}</style>
+<style>.tab{cursor:pointer;font:600 15px 'Figtree',system-ui,sans-serif;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit}.tab[aria-pressed="true"]{background:var(--holo);color:#1D2840}</style>
+<style>
+main{box-sizing:border-box;width:100%;max-width:1100px!important;padding:8px clamp(16px,4vw,40px) 72px!important}
+main h1{font-size:clamp(32px,4vw,44px)!important;margin-bottom:16px!important}
+#auth{max-width:420px}
+#panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 32px;align-items:start}
+#panel[hidden]{display:none}
+#panel>p{grid-column:1/-1;margin:0}
+#panel>div:first-of-type{grid-column:1;grid-row:2;flex-direction:column;margin:0!important}
+#edit,#panel>[data-tab="messages"]{grid-column:2;grid-row:2 / span 2;box-sizing:border-box;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--glass)}
+#edit[hidden],#panel>[data-tab][hidden]{display:none}
+#logout{grid-column:1;grid-row:3;justify-self:start}
+.tab{text-align:left}
+#edit>[data-tab="profile"]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+#edit>[data-tab="profile"]>label:has(textarea){grid-column:1/-1}
+@media (max-width:720px){
+#panel{display:block}
+#panel>div:first-of-type{flex-direction:row;margin:16px 0!important}
+#edit,#panel>[data-tab="messages"]{padding:16px;margin-bottom:16px}
+#edit>[data-tab="profile"]:not([hidden]){grid-template-columns:1fr}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(46px,8vw,68px)!important;line-height:1.3;letter-spacing:0!important;padding:0 8px!important;white-space:nowrap;background:linear-gradient(100deg,#6C55E0,#0E8C86,#C2487A,#6C55E0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#top:has(#theme:checked) header .brand{background-image:linear-gradient(100deg,#BDB4FF,#9BE6E0,#FFD3C4,#BDB4FF)}
+@media (prefers-reduced-motion: no-preference){header .brand{animation:shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}}
+</style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
 
 <div class="mesh" style="min-height:100vh">
 <header style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a href="index.html" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">
-<svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true" style="flex:none"><defs><linearGradient id="aanLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB4FF"></stop><stop offset="0.35" stop-color="#9BE6E0"></stop><stop offset="0.7" stop-color="#FFD3C4"></stop><stop offset="1" stop-color="#F5C2E7"></stop></linearGradient></defs><circle cx="22" cy="22" r="22" fill="url(#aanLogoGrad)"></circle><path d="M11.5 31.5 L22 11.5 L32.5 31.5" fill="none" stroke="#1D2840" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.8 25.3 C19 21.5, 24.5 29.5, 29.2 25.3" fill="none" stroke="#1D2840" stroke-width="3"></path></svg>Aan Roams</a>
+<a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
 <nav style="display:flex;align-items:center;gap:18px">
 <a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
 <a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
@@ -90,8 +117,10 @@ html:has(#theme:checked) body{background:#0D1324}
 </form>
 <div id="panel" hidden>
 <p><a href="gallery.html">Upload photos and videos</a> · <a href="profile.html">View profile</a></p>
-<h2>Edit profile</h2>
-<form id="edit">
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:20px 0"><button type="button" class="tab" data-open="profile" aria-pressed="false">Edit profile</button><button type="button" class="tab" data-open="people" aria-pressed="false">Stories</button><button type="button" class="tab" data-open="places" aria-pressed="false">Places</button><button type="button" class="tab" data-open="moments" aria-pressed="false">Memories</button><button type="button" class="tab" data-open="messages" aria-pressed="false">Messages</button></div>
+<form id="edit" novalidate hidden>
+<div data-tab="profile" hidden>
+<label class="field">Moving background (for all visitors)<select name="background" style="display:block;margin-top:6px;padding:10px;font:inherit"><option>Bubbles</option><option>Stars</option><option>Snow</option><option>Fireflies</option><option>Off</option></select></label>
 <label class="field">Name<input name="name" maxlength="80"></label>
 <label class="field">Tagline<input name="tagline" maxlength="120"></label>
 <label class="field">About<textarea name="about" rows="4"></textarea></label>
@@ -99,13 +128,25 @@ html:has(#theme:checked) body{background:#0D1324}
 <label class="field">YouTube link<input name="youtube" type="url"></label>
 <label class="field">Instagram link<input name="instagram" type="url"></label>
 <label class="field">Profile photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<label class="field">Story: Places<textarea name="story_places" rows="6"></textarea></label>
-<label class="field">Story: People<textarea name="story_people" rows="6"></textarea></label>
-<label class="field">Story: Everyday moments<textarea name="story_moments" rows="6"></textarea></label>
-<button class="btn-holo send" type="submit">Save profile</button>
+</div>
+<div data-tab="people" hidden>
+<label class="field">Story about people<textarea name="story_people" rows="6"></textarea></label>
+<label class="field">Add photos or videos<input type="file" data-topic="people" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label>
+<p><a href="story.html?topic=people">View this page</a></p>
+</div>
+<div data-tab="places" hidden>
+<label class="field">Story about places<textarea name="story_places" rows="6"></textarea></label>
+<label class="field">Add photos or videos<input type="file" data-topic="places" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label>
+<p><a href="story.html?topic=places">View this page</a></p>
+</div>
+<div data-tab="moments" hidden>
+<label class="field">Your memories<textarea name="story_moments" rows="6"></textarea></label>
+<label class="field">Add photos or videos<input type="file" data-topic="moments" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label>
+<p><a href="story.html?topic=moments">View this page</a></p>
+</div>
+<button class="btn-holo send" type="submit">Save</button>
 </form>
-<h2>Messages</h2>
-<div id="inbox"></div>
+<div data-tab="messages" hidden><div id="inbox"></div></div>
 <button type="button" id="logout" class="btn-ghost send" style="background:none;color:inherit">Log out</button>
 </div>
 <p id="status" role="status" style="font-weight:600"></p>
@@ -124,7 +165,7 @@ html:has(#theme:checked) body{background:#0D1324}
   var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   var auth = document.getElementById('auth'), panel = document.getElementById('panel'), edit = document.getElementById('edit');
   var inbox = document.getElementById('inbox'), status = document.getElementById('status'), saved = {};
-  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram', 'story_places', 'story_people', 'story_moments'];
+  var fields = ['name', 'tagline', 'about', 'details', 'youtube', 'instagram', 'story_places', 'story_people', 'story_moments', 'background'];
   function say(t) { status.textContent = t; }
   if (!db) { say('Login is not available.'); return; }
   function loadInbox() {
@@ -155,8 +196,10 @@ html:has(#theme:checked) body{background:#0D1324}
     var r = await db.from('profile').select('data').eq('id', 1).maybeSingle();
     if (r.error) { edit.querySelector('button').disabled = true; say('Profile did not load: ' + r.error.message); return; }
     saved = (r.data && r.data.data) || {};
-    fields.forEach(function (k) { edit.elements[k].value = saved[k] || ''; });
+    fields.forEach(function (k) { edit.elements[k].value = saved[k] || (k === 'background' ? 'Bubbles' : ''); });
     loadInbox();
+    var first = document.querySelector('.tab[data-open="profile"]');
+    if (first.getAttribute('aria-pressed') !== 'true' && first.onclick) first.click();
   }
   db.auth.getSession().then(function (r) { open(r.data.session && r.data.session.user); });
   auth.addEventListener('submit', async function (e) {
@@ -183,7 +226,31 @@ html:has(#theme:checked) body{background:#0D1324}
     if (r.error) { say('Not saved: ' + r.error.message); return; }
     saved = data;
     edit.elements.photo.value = '';
+    if (window.setBackground) window.setBackground(data.background);
     say('Profile saved.');
+  });
+  var tabButtons = document.querySelectorAll('.tab'), current = '';
+  tabButtons.forEach(function (b) {
+    b.onclick = function () {
+      current = current === b.dataset.open ? '' : b.dataset.open;
+      tabButtons.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.open === current); });
+      document.querySelectorAll('[data-tab]').forEach(function (s) { s.hidden = s.dataset.tab !== current; });
+      edit.hidden = !current || current === 'messages';
+      say('');
+    };
+  });
+  edit.querySelectorAll('input[data-topic]').forEach(function (input) {
+    input.onchange = async function () {
+      var list = Array.from(input.files), failed = [];
+      for (var i = 0; i < list.length; i++) {
+        say('Uploading ' + (i + 1) + ' of ' + list.length + '…');
+        var name = input.dataset.topic + '_' + Date.now() + '-' + list[i].name.replace(/[^a-zA-Z0-9.]+/g, '-');
+        var r = await db.storage.from('media').upload(name, list[i]);
+        if (r.error) failed.push(list[i].name + ': ' + r.error.message);
+      }
+      input.value = '';
+      say(failed.length ? 'Not uploaded: ' + failed.join('; ') : 'Uploaded.');
+    };
   });
   document.getElementById('logout').onclick = function () { db.auth.signOut().then(function () { location.reload(); }); };
 })();

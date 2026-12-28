@@ -1,20 +1,11 @@
 (function () {
   var themes = ['Bubbles', 'Stars', 'Snow', 'Fireflies', 'Off'];
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var theme = still ? 'Off' : 'Bubbles';
-  try { var saved = localStorage.getItem('aan-bg'); if (themes.indexOf(saved) >= 0) theme = saved; } catch (e) {}
+  var theme = 'Off';
   var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:10;pointer-events:none';
-  var label = document.createElement('label');
-  label.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:30;padding:6px 12px;border-radius:999px;background:#fff;color:#1D2840;box-shadow:0 6px 18px rgba(0,0,0,.2);font:600 14px system-ui,sans-serif';
-  label.textContent = 'Background ';
-  var pick = document.createElement('select');
-  pick.style.cssText = 'border:0;background:#fff;color:#1D2840;font:inherit';
-  themes.forEach(function (t) { pick.add(new Option(t, t)); });
-  pick.value = theme;
-  label.appendChild(pick);
-  document.body.append(canvas, label);
+  document.body.append(canvas);
   var w, h, dots = [], frame;
   function size() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
   function make() {
@@ -62,12 +53,16 @@
     make();
     frame = requestAnimationFrame(draw);
   }
-  pick.onchange = function () {
-    theme = pick.value;
-    try { localStorage.setItem('aan-bg', theme); } catch (e) {}
+  // The owner chooses the theme; everyone else only sees it
+  window.setBackground = function (name) {
+    theme = still ? 'Off' : (themes.indexOf(name) >= 0 ? name : 'Bubbles');
     start();
   };
   window.addEventListener('resize', function () { var old = w; size(); if (old !== w) start(); });
   size();
-  start();
+  if (!SUPABASE_URL || !SUPABASE_KEY) { window.setBackground(); return; }
+  fetch(SUPABASE_URL + '/rest/v1/profile?id=eq.1&select=data', { headers: { apikey: SUPABASE_KEY } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) { window.setBackground(rows[0] && rows[0].data.background); })
+    .catch(function () { window.setBackground(); });
 })();
