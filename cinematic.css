@@ -4,11 +4,11 @@
   --text:#F3F6FC;
   --muted:#9FAECB;
   --line:rgba(243,246,252,.18);
-  --glass:rgba(15,22,41,.75);
+  --glass:rgba(15,22,41,.8);
   --holo:linear-gradient(120deg,#9B8CFF 0%,#38E2D5 30%,#FFB088 60%,#7AD2FF 90%);
-  --mesh:radial-gradient(65% 65% at 15% 15%,rgba(110,95,255,.28),transparent 70%),
-         radial-gradient(55% 55% at 85% 25%,rgba(40,210,200,.22),transparent 70%),
-         radial-gradient(60% 60% at 50% 80%,rgba(255,140,110,.18),transparent 70%);
+  --mesh:radial-gradient(70% 70% at 10% 10%,rgba(110,95,255,.3),transparent 70%),
+         radial-gradient(60% 60% at 90% 20%,rgba(40,210,200,.25),transparent 70%),
+         radial-gradient(65% 65% at 50% 85%,rgba(255,140,110,.2),transparent 70%);
 }
 
 #top{
@@ -16,11 +16,11 @@
   --text:#0F172A;
   --muted:#475569;
   --line:rgba(15,23,42,.12);
-  --glass:rgba(255,255,255,.82);
+  --glass:rgba(255,255,255,.85);
   --holo:linear-gradient(120deg,#6C55E0 0%,#0E8C86 35%,#C2487A 70%,#6C55E0 100%);
-  --mesh:radial-gradient(65% 65% at 15% 15%,rgba(108,85,224,.12),transparent 70%),
-         radial-gradient(55% 55% at 85% 25%,rgba(14,140,134,.10),transparent 70%),
-         radial-gradient(60% 60% at 50% 80%,rgba(194,72,122,.08),transparent 70%);
+  --mesh:radial-gradient(70% 70% at 10% 10%,rgba(108,85,224,.12),transparent 70%),
+         radial-gradient(60% 60% at 90% 20%,rgba(14,140,134,.10),transparent 70%),
+         radial-gradient(65% 65% at 50% 85%,rgba(194,72,122,.08),transparent 70%);
   background:var(--bg);
   color:var(--text);
   font-family:'Figtree',system-ui,sans-serif;
@@ -30,48 +30,57 @@
 html:has(#theme:checked) body{background:#03050B}
 body{background:#F8FAFC;margin:0}
 
-/* Header & Brand */
-header{position:relative;z-index:20;max-width:1300px!important;margin:0 auto;padding:28px clamp(20px,5vw,56px)!important;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-header>a{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(42px,7vw,64px)!important;background:var(--holo);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-decoration:none}
-header nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+/* Header & Sticky Navigation */
+header{position:sticky;top:0;z-index:100;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);max-width:100%!important;margin:0 auto;padding:18px clamp(20px,5vw,56px)!important;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header>a{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(38px,6vw,56px)!important;background:var(--holo);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-decoration:none}
+header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 
 /* Nav links & Buttons */
-.navlink{display:inline-block;padding:10px 14px;text-decoration:none;font-weight:600;font-size:16px;border-radius:10px;transition:all .25s ease}
-.navlink:hover{background:var(--glass);transform:translateY(-1px)}
-.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;background:var(--glass);backdrop-filter:blur(12px);transition:all .25s ease}
+.navlink{display:inline-block;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px;border-radius:10px;transition:all .25s ease}
+.navlink:hover{background:var(--line);transform:translateY(-1px)}
+.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;background:var(--glass);backdrop-filter:blur(12px);transition:all .25s ease}
 .theme-toggle:hover{border-color:#8F7CFF;transform:translateY(-1px)}
 
-.btn-holo{display:inline-block;padding:16px 34px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#0F172A;background:var(--holo);background-size:250% 250%;background-position:0 50%;box-shadow:0 12px 30px -8px rgba(108,85,224,.4);transition:all .3s ease}
+.btn-holo{display:inline-block;padding:15px 32px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#0F172A;background:var(--holo);background-size:250% 250%;background-position:0 50%;box-shadow:0 12px 30px -8px rgba(108,85,224,.4);transition:all .3s ease}
 .btn-holo:hover{background-position:100% 50%;transform:translateY(-3px);box-shadow:0 18px 36px -8px rgba(108,85,224,.6)}
 
-.btn-ghost{display:inline-block;padding:15px 34px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;background:var(--glass);backdrop-filter:blur(12px);transition:all .3s ease}
+.btn-ghost{display:inline-block;padding:14px 32px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;background:var(--glass);backdrop-filter:blur(12px);transition:all .3s ease}
 .btn-ghost:hover{background:var(--bg);border-color:#8F7CFF;transform:translateY(-3px);box-shadow:0 12px 28px -10px rgba(0,0,0,.15)}
 
-/* Home Hero & Cinematic Section */
-.home .mesh{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-bottom:0!important;background:#03050B;color:#fff}
-.home header{position:relative;z-index:3}
-.home .mesh>section{box-sizing:border-box;width:100%;max-width:1300px;margin:0 auto;margin-top:auto!important;margin-bottom:0!important;padding:40px clamp(20px,5vw,56px) 96px!important}
-.home h1{max-width:16ch!important;font-family:'Outfit',system-ui,sans-serif!important;font-weight:300!important;font-size:clamp(48px,7.5vw,96px)!important;line-height:1.05!important;letter-spacing:-0.03em!important;text-shadow:0 4px 24px rgba(0,0,0,.4)}
-.home #holoWrap{position:absolute;inset:0;z-index:0}
-.home .holo{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none!important;background:radial-gradient(60% 55% at 75% 30%,rgba(59,53,112,.8),transparent 70%),radial-gradient(60% 50% at 20% 75%,rgba(18,63,76,.8),transparent 70%),#03050B}
-.home .holo::after,.home .holo>svg,.home .holo>p{display:none}
-.home .mesh::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,11,.65) 0%,rgba(3,5,11,.2) 40%,rgba(3,5,11,.85) 100%)}
+/* Dynamic Section Layouts */
+section{scroll-margin-top:100px}
 
-/* Grid & Cards */
-.col{border-top:2px solid transparent;border-image:var(--holo) 1;padding-top:28px}
-#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))!important;gap:20px!important}
-#grid > div{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:12px;backdrop-filter:blur(16px);box-shadow:0 20px 40px -15px rgba(0,0,0,.15);transition:transform .3s ease,box-shadow .3s ease}
+/* 1. Home / Hero Layout */
+#home{min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#home h1{max-width:16ch!important;font-family:'Outfit',system-ui,sans-serif!important;font-weight:300!important;font-size:clamp(46px,7.5vw,92px)!important;line-height:1.05!important;letter-spacing:-0.03em!important}
+#home #holoWrap{position:absolute;inset:0;z-index:0;opacity:0.85}
+#home .holo{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none!important;background:radial-gradient(60% 55% at 75% 30%,rgba(59,53,112,.8),transparent 70%),radial-gradient(60% 50% at 20% 75%,rgba(18,63,76,.8),transparent 70%),var(--bg)}
+#home .holo::after,#home .holo>svg,#home .holo>p{display:none}
+
+/* 2. Profile Layout */
+#profile{background:linear-gradient(180deg,transparent,var(--glass));border-bottom:1px solid var(--line)}
+#profile-photo{position:relative;border:4px solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
+
+/* 3. Stories / Categories Layout */
+#places, #people, #moments{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:32px;backdrop-filter:blur(16px);box-shadow:0 20px 40px -15px rgba(0,0,0,.1);transition:transform .3s ease,box-shadow .3s ease}
+#places:hover, #people:hover, #moments:hover{transform:translateY(-4px);box-shadow:0 30px 60px -20px rgba(108,85,224,.2)}
+
+/* 4. Gallery Layout */
+#gallery{background:var(--bg)}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))!important;gap:24px!important}
+#grid > div{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px;backdrop-filter:blur(16px);box-shadow:0 20px 40px -15px rgba(0,0,0,.15);transition:transform .3s ease,box-shadow .3s ease}
 #grid > div:hover{transform:translateY(-4px);box-shadow:0 30px 60px -20px rgba(108,85,224,.25)}
 #grid img,#grid video{aspect-ratio:16/9!important;border-radius:14px!important;object-fit:cover!important}
 
-/* Main Container Polish */
-#top main{max-width:1200px!important;margin:0 auto!important;padding:48px clamp(20px,5vw,56px) 96px!important;background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:28px!important;backdrop-filter:blur(20px);box-shadow:0 30px 60px -20px rgba(0,0,0,.15)}
+/* 5. Contact Layout */
+#contact{background:linear-gradient(180deg,var(--glass),transparent)}
+#contact-form{box-shadow:0 30px 60px -20px rgba(0,0,0,.2);border:1px solid var(--line)}
 
 /* Menu Panel */
 .menu{position:relative}
-.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);transition:all .2s ease}
+.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);transition:all .2s ease}
 .menu summary:hover{border-color:#8F7CFF}
 .panel{position:absolute;right:0;top:calc(100% + 12px);z-index:30;min-width:220px;padding:12px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:0 24px 50px rgba(0,0,0,.25);backdrop-filter:blur(20px)}
 
 /* Footer */
-footer{max-width:1300px!important;margin:0 auto!important;padding:0 clamp(20px,5vw,56px) 56px!important;font-size:16px;color:var(--muted)}
+footer{max-width:1300px!important;margin:0 auto!important;padding:0 clamp(20px,5vw,56px) 64px!important;font-size:16px;color:var(--muted)}
