@@ -1,367 +1,244 @@
-<!doctype html>
-<html lang="en" style="scroll-behavior:smooth">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapan — Travel Filmmaker</title>
-<meta name="description" content="Travel filmmaking portfolio for Tapan. Capturing places, people, and cinematic journeys.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #090D16;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #38BDF8;
-  --accent-gradient: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #C084FC 100%);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #F8FAFC;
-    --text: #0F172A;
-    --muted: #64748B;
-    --card-bg: rgba(255, 255, 255, 0.8);
-    --border: rgba(15, 23, 42, 0.1);
-    --accent: #0284C7;
-  }
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px clamp(20px, 5vw, 48px);
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 24px;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-decoration: none;
-}
-
-nav {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-}
-
-nav a {
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 15px;
-  transition: color 0.2s;
-}
-
-nav a:hover {
-  color: var(--accent);
-}
-
-main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 48px);
-}
-
-/* Hero Section */
-.hero {
-  padding: 100px 0 80px;
-  text-align: center;
-}
-
-.hero h1 {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 300;
-  font-size: clamp(40px, 7vw, 72px);
-  line-height: 1.1;
-  margin: 0 0 20px 0;
-  letter-spacing: -0.02em;
-}
-
-.hero h1 span {
-  font-weight: 600;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  font-size: clamp(18px, 2.5vw, 22px);
-  color: var(--muted);
-  max-width: 600px;
-  margin: 0 auto 36px;
-}
-
-/* About Section */
-.about {
-  padding: 80px 0;
-  border-top: 1px solid var(--border);
-}
-
-.about h2, .videos h2, .contact h2 {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 500;
-  font-size: clamp(30px, 4vw, 42px);
-  margin: 0 0 24px 0;
-}
-
-.about p {
-  font-size: 18px;
-  color: var(--muted);
-  max-width: 750px;
-  margin: 0;
-  line-height: 1.7;
-}
-
-/* Videos Section */
-.videos {
-  padding: 80px 0;
-  border-top: 1px solid var(--border);
-}
-
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 28px;
-  margin-top: 36px;
-}
-
-.video-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.video-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.2);
-}
-
-.video-thumb {
-  aspect-ratio: 16/9;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.play-btn {
-  width: 56px;
-  height: 56px;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 20px;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.video-card:hover .play-btn {
-  transform: scale(1.1);
-  background: var(--accent);
-}
-
-.video-info {
-  padding: 24px;
-}
-
-.video-info h3 {
-  margin: 0 0 8px 0;
-  font-size: 20px;
-  font-family: 'Outfit', sans-serif;
-}
-
-.video-info p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-/* Contact Section */
-.contact {
-  padding: 80px 0 100px;
-  border-top: 1px solid var(--border);
-}
-
-.contact-form {
-  max-width: 600px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 40px;
-  margin-top: 36px;
-  backdrop-filter: blur(12px);
-}
-
-.field {
-  display: block;
-  margin-bottom: 20px;
-  font-weight: 500;
-  font-size: 15px;
-}
-
-.field input, .field textarea {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 8px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  font: 400 16px 'Figtree', sans-serif;
-}
-
-.field input:focus, .field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-.submit-btn {
-  display: inline-block;
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: 0;
-  background: var(--accent-gradient);
-  color: #fff;
-  font-weight: 600;
-  font-size: 16px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.submit-btn:hover {
-  opacity: 0.9;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--muted);
-  font-size: 14px;
-  border-top: 1px solid var(--border);
-}
-
-@media (max-width: 640px) {
-  nav { gap: 16px; }
-  .contact-form { padding: 24px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapan | Travel Filmmaker & Storyteller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinematic: {
+                            dark: '#0a0a0c',
+                            card: '#16161a',
+                            accent: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-cinematic-dark text-gray-100 font-sans antialiased selection:bg-amber-500 selection:text-black">
 
-<header>
-  <a href="#" class="logo">Tapan.</a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#videos">Films</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main>
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Cinematic journeys, <span>captured in motion.</span></h1>
-    <p>I’m Tapan, a travel filmmaker exploring remote landscapes, vibrant cultures, and quiet everyday stories across the world.</p>
-    <a href="#videos" class="submit-btn" style="display:inline-block; max-width: 200px; text-decoration:none; text-align:center;">Watch Films</a>
-  </section>
-
-  <!-- About Me -->
-  <section id="about" class="about">
-    <h2>About Me</h2>
-    <p>Hello! I'm Tapan. For the past few years, my camera has been my passport to understanding the world. I specialize in cinematic travel documentaries, commercial storytelling, and capturing raw, authentic moments in nature and bustling city streets. My goal is to transport viewers straight into the heart of every adventure.</p>
-  </section>
-
-  <!-- Videos Section (3 Placeholder Cards) -->
-  <section id="videos" class="videos">
-    <h2>Featured Films</h2>
-    <div class="video-grid">
-      <div class="video-card">
-        <div class="video-thumb">
-          <div class="play-btn">▶</div>
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cinematic-dark/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-wider uppercase bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                Tapan<span class="text-white">.films</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
+                <a href="#portfolio" class="hover:text-amber-400 transition-colors">Films</a>
+                <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+            </nav>
+            <a href="#contact" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-semibold text-sm transition-all shadow-lg shadow-amber-500/20">
+                Let's Talk
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
         </div>
-        <div class="video-info">
-          <h3>Echoes of the Mountains</h3>
-          <p>A 4K visual journey through high-altitude passes and remote Himalayan villages.</p>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cinematic-card border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-gray-300 hover:text-amber-400">About</a>
+            <a href="#portfolio" class="block py-2 text-gray-300 hover:text-amber-400">Films</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-amber-400">Contact</a>
         </div>
-      </div>
-      <div class="video-card">
-        <div class="video-thumb">
-          <div class="play-btn">▶</div>
-        </div>
-        <div class="video-info">
-          <h3>Rhythms of the Coast</h3>
-          <p>Documenting sunrise fisheries, ocean tides, and coastal life along the southern shores.</p>
-        </div>
-      </div>
-      <div class="video-card">
-        <div class="video-thumb">
-          <div class="play-btn">▶</div>
-        </div>
-        <div class="video-info">
-          <h3>Midnight in the Metropolis</h3>
-          <p>Neon lights, rain-soaked asphalt, and the quiet pulse of city life after dark.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <h2>Let's Work Together</h2>
-    <p style="color: var(--muted); margin: 0 0 10px 0;">Got a project in mind or want to collaborate? Drop me a message.</p>
-    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.');">
-      <label class="field">Your Name
-        <input type="text" name="name" required placeholder="John Doe">
-      </label>
-      <label class="field">Email Address
-        <input type="email" name="email" required placeholder="john@example.com">
-      </label>
-      <label class="field">Message
-        <textarea name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
-      </label>
-      <button type="submit" class="submit-btn">Send Message</button>
-    </form>
-  </section>
-</main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center bg-cover bg-center px-4 pt-20" style="background-image: linear-gradient(to bottom, rgba(10,10,12,0.4), rgba(10,10,12,0.95)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80');">
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <span class="inline-block py-1 px-4 mb-6 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm tracking-widest uppercase font-semibold">
+                Cinematic Travel Filmmaker
+            </span>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Capturing the soul of <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">the world</span>.
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
+                Hello, I'm Tapan. I travel across continents to tell compelling human stories and showcase breathtaking landscapes through cinematic lenses.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-bold transition-all shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2">
+                    <span>Watch Showreel</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 font-medium transition-all text-center">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
 
-<footer>
-  <p>© 2026 Tapan. All rights reserved.</p>
-</footer>
+    <!-- About Me Section -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[4/5]">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80" alt="Tapan Filming" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-cinematic-dark via-transparent opacity-60"></div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-cinematic-card border border-white/10 p-6 rounded-2xl shadow-xl hidden sm:block">
+                    <p class="text-3xl font-extrabold text-amber-400">25+</p>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Countries Explored</p>
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-amber-400 text-xs sm:text-sm font-semibold tracking-widest uppercase">About Me</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Turning wanderlust into timeless visual poetry.</h2>
+                <p class="text-gray-300 text-lg font-light leading-relaxed">
+                    I am Tapan, a passionate travel filmmaker and visual storyteller documenting breathtaking landscapes across the globe.<br>My lens captures authentic human moments and remote wonders, turning journeys into cinematic art.
+                </p>
+                <div class="grid grid-cols-2 gap-6 pt-4">
+                    <div class="border-l-2 border-amber-500 pl-4">
+                        <h3 class="font-semibold text-lg text-white">Cinematography</h3>
+                        <p class="text-sm text-gray-400 mt-1">4K/8K drone & handheld visual storytelling.</p>
+                    </div>
+                    <div class="border-l-2 border-amber-500 pl-4">
+                        <h3 class="font-semibold text-lg text-white">Color Grading</h3>
+                        <p class="text-sm text-gray-400 mt-1">Rich, emotional cinematic color palettes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Portfolio / Videos Section -->
+    <section id="portfolio" class="py-24 bg-cinematic-card/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-400 text-xs sm:text-sm font-semibold tracking-widest uppercase">Featured Films</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-2 mb-4">Latest Travel Projects</h2>
+                <p class="text-gray-400 font-light">Explore some of my immersive visual journeys across diverse landscapes and cultures.</p>
+            </div>
+
+            <!-- Video Cards Grid (3 placeholder cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Video Card 1 (Embedded YouTube Video) -->
+                <div class="group bg-cinematic-card rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-xl">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/ScMzIvxBSi4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-medium uppercase tracking-wider">Documentary / Nepal</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2 group-hover:text-amber-400 transition-colors">Whispers of the Himalayas</h3>
+                            <p class="text-gray-400 text-sm font-light">A soulful expedition through remote mountain villages and ancient monasteries.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="group bg-cinematic-card rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-xl">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Coastal Echoes: Bali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-amber-500/90 text-black flex items-center justify-center pl-1 shadow-lg group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded text-xs font-medium">3:45</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-medium uppercase tracking-wider">Travel Film / Indonesia</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2 group-hover:text-amber-400 transition-colors">Coastal Echoes: Bali</h3>
+                            <p class="text-gray-400 text-sm font-light">Chasing golden hours, hidden waterfalls, and vibrant marine life across Bali's shores.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="group bg-cinematic-card rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/50 transition-all duration-300 flex flex-col shadow-xl">
+                    <div class="relative aspect-video overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80" alt="Neon Nights in Tokyo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-amber-500/90 text-black flex items-center justify-center pl-1 shadow-lg group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded text-xs font-medium">5:20</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-medium uppercase tracking-wider">Urban Cinematic / Japan</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2 group-hover:text-amber-400 transition-colors">Neon Nights in Tokyo</h3>
+                            <p class="text-gray-400 text-sm font-light">An atmospheric dive into the cyberpunk neon alleys and serene temples of Japan's capital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-amber-400 text-xs sm:text-sm font-semibold tracking-widest uppercase">Get in Touch</span>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-2 mb-4">Let's Create Something Epic</h2>
+            <p class="text-gray-400 font-light mb-2">Have a project in mind, want to collaborate, or just say hello? Drop me a message.</p>
+            <p class="text-amber-400 font-medium text-lg">Email: <a href="mailto:tapan@tapanfilms.com" class="underline hover:text-amber-300">tapan@tapanfilms.com</a></p>
+        </div>
+
+        <form class="bg-cinematic-card border border-white/10 p-8 sm:p-10 rounded-3xl shadow-2xl space-y-6" onsubmit="event.preventDefault(); alert('Thank you for your message! Tapan will get back to you soon.');">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                    <input type="text" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
+                    <input type="email" required class="w-full bg-black/50 border border-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors" placeholder="john@example.com">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Subject / Destination</label>
+                <input type="text" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors" placeholder="Project Inquiry / Collab">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <textarea rows="5" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors resize-none" placeholder="Tell me about your vision..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold transition-all shadow-lg shadow-amber-500/20 text-center">
+                Send Message
+            </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12 px-4 text-center text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <p>&copy; 2026 Tapan Films. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-amber-400 transition-colors">Instagram</a>
+                <a href="#" class="hover:text-amber-400 transition-colors">YouTube</a>
+                <a href="#" class="hover:text-amber-400 transition-colors">Vimeo</a>
+                <a href="#" class="hover:text-amber-400 transition-colors">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
 </body>
 </html>
