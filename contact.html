@@ -1,140 +1,142 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact us | Aan Roams</title>
-<meta name="description" content="Get in touch with Aan Roams.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-#top{--bg:#F3F6FB;--text:#1D2840;--muted:#44526E;--line:rgba(29,40,64,.3);--glass:rgba(255,255,255,.6);--holo:linear-gradient(115deg,#BDB4FF 0%,#9BE6E0 25%,#FFD3C4 50%,#BCE0FF 75%,#F5C2E7 100%);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(189,180,255,.5),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(155,230,224,.5),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,211,196,.45),transparent 70%);--band:linear-gradient(180deg,rgba(189,180,255,0),rgba(189,180,255,.24));background:var(--bg);color:var(--text);transition:background .4s,color .4s}
-#top:has(#theme:checked){--bg:#0D1324;--text:#E6ECF8;--muted:#AAB7D4;--line:rgba(230,236,248,.4);--glass:rgba(255,255,255,.06);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(130,115,255,.3),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(60,200,200,.22),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,150,130,.18),transparent 70%);--band:linear-gradient(180deg,rgba(130,115,255,0),rgba(130,115,255,.16))}
-a{color:inherit}
-a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;outline-offset:4px}
-.mesh{background:var(--mesh)}
-.navlink{display:inline-block;padding:12px 6px;text-decoration:none;font-weight:600;font-size:16px;background-image:linear-gradient(#8F7CFF,#8F7CFF);background-repeat:no-repeat;background-position:6px calc(100% - 8px);background-size:0 2px;transition:background-size .25s}
-.navlink:hover{background-size:calc(100% - 12px) 2px}
-.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
-.theme-toggle:hover{background:var(--glass)}
-.to-dark,.to-light{align-items:center;gap:8px}
-.to-dark{display:inline-flex}
-.to-light{display:none}
-#top:has(#theme:checked) .to-dark{display:none}
-#top:has(#theme:checked) .to-light{display:inline-flex}
-.btn-holo{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#1D2840;background:var(--holo);background-size:220% 220%;background-position:0 50%;transition:background-position .7s,transform .2s}
-.btn-holo:hover{background-position:100% 50%;transform:translateY(-2px)}
-.btn-ghost{display:inline-block;padding:14px 30px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
-.btn-ghost:hover{background:var(--glass);transform:translateY(-2px)}
-.holo{position:relative;aspect-ratio:16 / 9;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 34px 60px -26px rgba(70,80,160,.5);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--holo);background-size:100% 100%,220% 220%;background-position:0 0,var(--mx) var(--my);transition:transform .25s ease-out}
-.holo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.24) 7px 8px);mix-blend-mode:overlay;opacity:.75}
-.col{border-top:2px solid transparent;border-image:var(--holo) 1;padding-top:26px}
-.follow{display:block;box-sizing:border-box;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--glass);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
-.follow:hover{transform:translateY(-3px);border-color:#9BE6E0;box-shadow:0 24px 44px -24px rgba(80,90,170,.55)}
-@media (prefers-reduced-motion: reduce){#top,.navlink,.theme-toggle,.btn-holo,.btn-ghost,.holo,.follow{transition:none}}
-.field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
-.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif}
-.field textarea{resize:vertical}
-.field input:focus-visible,.field textarea:focus-visible,.send:focus-visible,.check input:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 28px;font-size:16px}
-.check input{width:18px;height:18px;margin:4px 0 0;accent-color:#8F7CFF}
-.send{border:0;cursor:pointer;font-family:inherit}
-.send:disabled{opacity:.6;cursor:wait}
-</style>
-<style>
-body{background:#F3F6FB}
-html:has(#theme:checked) body{background:#0D1324}
-</style>
-<style>.ico{width:26px;height:26px;display:inline-block;vertical-align:middle}</style>
-<style>
-.menu{position:relative}
-.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:" ▾"}
-.menu[open] summary::after{content:" ▴"}
-.menu summary:focus-visible{outline:3px solid #8F7CFF;outline-offset:3px}
-.panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:200px;padding:8px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 18px 40px rgba(29,40,64,.2)}
-</style>
-<style>header{position:relative;z-index:20}</style>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<style>
-header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(46px,8vw,68px)!important;line-height:1.3;letter-spacing:0!important;padding:0 8px!important;white-space:nowrap;background:linear-gradient(100deg,#6C55E0,#0E8C86,#C2487A,#6C55E0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
-#top:has(#theme:checked) header .brand{background-image:linear-gradient(100deg,#BDB4FF,#9BE6E0,#FFD3C4,#BDB4FF)}
-@media (prefers-reduced-motion: no-preference){header .brand{animation:shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Tapan Films</title>
+    <meta name="description" content="Get in touch with Tapan, travel filmmaker and storyteller.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinematic: {
+                            dark: '#0a0a0c',
+                            card: '#16161a',
+                            accent: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
+<body class="bg-cinematic-dark text-gray-100 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between pt-20">
 
-<div class="mesh" style="min-height:100vh">
-<header style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
-<nav style="display:flex;align-items:center;gap:18px">
-<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
-<details class="menu"><summary>Menu</summary><div class="panel">
-<a class="navlink" href="profile.html">Profile</a>
-<a class="navlink" href="gallery.html">Gallery</a>
-<a class="navlink" href="contact.html" aria-current="page">Contact</a>
-<a class="navlink" href="account.html">Owner login</a>
-</div></details>
-<input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
-<script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
-<label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
-</nav>
-</header>
-<main style="max-width:1200px;margin:0 auto;padding:48px clamp(20px,5vw,48px) 88px;display:flex;flex-wrap:wrap;gap:48px 72px">
-<div style="flex:1 1 340px;min-width:0">
-<h1 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(44px,6vw,72px);line-height:1.06;letter-spacing:-0.025em">Contact us</h1>
-<p style="margin:24px 0 0;max-width:420px;font-size:21px;color:var(--muted)">Send a message and say hello: a place to visit, a story to share or an idea for a film.</p>
-</div>
-<form id="signup" style="flex:1 1 420px;min-width:0;max-width:560px">
-<label class="field">Name<input name="name" autocomplete="name" required></label>
-<label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
-<label class="field">Message<textarea name="message" maxlength="2000" rows="5" required></textarea></label>
-<button class="btn-holo send" type="submit">Send message</button>
-<p id="status" role="status" style="min-height:1.6em;margin:18px 0 0;font-weight:600"></p>
-</form>
-</main>
-<footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
-</div>
-</div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-(function () {
-  var box = document.getElementById('theme');
-  box.addEventListener('change', function () {
-    try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
-  });
-  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-  var form = document.getElementById('signup'), status = document.getElementById('status'), button = form.querySelector('button');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!db) { status.textContent = 'Messages are not available right now.'; return; }
-    var el = form.elements;
-    button.disabled = true;
-    status.textContent = 'Sending…';
-    db.from('messages').insert({ name: el.name.value, email: el.email.value, message: el.message.value }).then(function (r) {
-      button.disabled = false;
-      if (r.error) { status.textContent = 'Your message was not sent. Please try again.'; return; }
-      form.reset();
-      status.textContent = 'Message sent. Thank you!';
-    });
-  });
-})();
-</script>
-<script>
-(function () {
-  var menu = document.querySelector('.menu');
-  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-  });
-})();
-</script>
-<script src="bg.js"></script>
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cinematic-dark/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-wider uppercase bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                Tapan<span class="text-white">.films</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide items-center">
+                <a href="index.html#about" class="hover:text-amber-400 transition-colors">About</a>
+                <a href="index.html#portfolio" class="hover:text-amber-400 transition-colors">Films</a>
+                <a href="profile.html" class="hover:text-amber-400 transition-colors">Profile</a>
+                <a href="gallery.html" class="hover:text-amber-400 transition-colors">Gallery</a>
+                <a href="contact.html" class="text-amber-400 font-semibold">Contact</a>
+                <a href="account.html" class="hover:text-amber-400 transition-colors">Owner</a>
+            </nav>
+            <a href="contact.html" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-semibold text-sm transition-all shadow-lg shadow-amber-500/20">
+                Let's Talk
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cinematic-card border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html#about" class="block py-2 text-gray-300 hover:text-amber-400">About</a>
+            <a href="index.html#portfolio" class="block py-2 text-gray-300 hover:text-amber-400">Films</a>
+            <a href="profile.html" class="block py-2 text-gray-300 hover:text-amber-400">Profile</a>
+            <a href="gallery.html" class="block py-2 text-gray-300 hover:text-amber-400">Gallery</a>
+            <a href="contact.html" class="block py-2 text-amber-400 font-semibold">Contact</a>
+            <a href="account.html" class="block py-2 text-gray-300 hover:text-amber-400">Owner Login</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+        <div class="text-center mb-16">
+            <span class="text-amber-400 text-xs sm:text-sm font-semibold tracking-widest uppercase">Get in Touch</span>
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight mt-2 mb-4">Let's Create Something Epic</h1>
+            <p class="text-gray-400 font-light mb-2 max-w-xl mx-auto">Have a project in mind, want to collaborate, or just say hello? Drop me a message.</p>
+            <p class="text-amber-400 font-medium text-lg">Email: <a href="mailto:tapan@tapanfilms.com" class="underline hover:text-amber-300">tapan@tapanfilms.com</a></p>
+        </div>
+
+        <form id="signup" class="bg-cinematic-card border border-white/10 p-8 sm:p-10 rounded-3xl shadow-2xl space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                    <input name="name" type="text" autocomplete="name" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
+                    <input name="email" type="email" autocomplete="email" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors" placeholder="john@example.com">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <textarea name="message" rows="5" maxlength="2000" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-amber-500 transition-colors resize-none" placeholder="Tell me about your vision..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold transition-all shadow-lg shadow-amber-500/20 text-center">
+                Send Message
+            </button>
+            <p id="status" role="status" class="min-h-[1.6em] text-center font-medium text-amber-400"></p>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12 px-4 text-center text-gray-500 text-sm mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <p>&copy; 2026 Tapan Films. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="index.html" class="hover:text-amber-400 transition-colors">Home</a>
+                <a href="gallery.html" class="hover:text-amber-400 transition-colors">Gallery</a>
+                <a href="contact.html" class="hover:text-amber-400 transition-colors">Contact</a>
+                <a href="account.html" class="hover:text-amber-400 transition-colors">Owner</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script>
+    (function () {
+      var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+      var form = document.getElementById('signup'), status = document.getElementById('status'), button = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!db) { status.textContent = 'Messages are not available right now.'; return; }
+        var el = form.elements;
+        button.disabled = true;
+        status.textContent = 'Sending…';
+        db.from('messages').insert({ name: el.name.value, email: el.email.value, message: el.message.value }).then(function (r) {
+          button.disabled = false;
+          if (r.error) { status.textContent = 'Your message was not sent. Please try again.'; return; }
+          form.reset();
+          status.textContent = 'Message sent. Thank you!';
+        });
+      });
+    })();
+    </script>
+    <script src="bg.js"></script>
 </body>
 </html>

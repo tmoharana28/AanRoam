@@ -1,141 +1,144 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profile | Aan Roams</title>
-<meta name="description" content="Meet Aan, the person filming Aan Roams.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-#top{--bg:#F3F6FB;--text:#1D2840;--muted:#44526E;--line:rgba(29,40,64,.3);--glass:rgba(255,255,255,.6);--holo:linear-gradient(115deg,#BDB4FF 0%,#9BE6E0 25%,#FFD3C4 50%,#BCE0FF 75%,#F5C2E7 100%);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(189,180,255,.5),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(155,230,224,.5),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,211,196,.45),transparent 70%);--band:linear-gradient(180deg,rgba(189,180,255,0),rgba(189,180,255,.24));background:var(--bg);color:var(--text);transition:background .4s,color .4s}
-#top:has(#theme:checked){--bg:#0D1324;--text:#E6ECF8;--muted:#AAB7D4;--line:rgba(230,236,248,.4);--glass:rgba(255,255,255,.06);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(130,115,255,.3),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(60,200,200,.22),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,150,130,.18),transparent 70%);--band:linear-gradient(180deg,rgba(130,115,255,0),rgba(130,115,255,.16))}
-a{color:inherit}
-a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;outline-offset:4px}
-.mesh{background:var(--mesh)}
-.navlink{display:inline-block;padding:12px 6px;text-decoration:none;font-weight:600;font-size:16px;background-image:linear-gradient(#8F7CFF,#8F7CFF);background-repeat:no-repeat;background-position:6px calc(100% - 8px);background-size:0 2px;transition:background-size .25s}
-.navlink:hover{background-size:calc(100% - 12px) 2px}
-.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
-.theme-toggle:hover{background:var(--glass)}
-.to-dark,.to-light{align-items:center;gap:8px}
-.to-dark{display:inline-flex}
-.to-light{display:none}
-#top:has(#theme:checked) .to-dark{display:none}
-#top:has(#theme:checked) .to-light{display:inline-flex}
-.btn-holo{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#1D2840;background:var(--holo);background-size:220% 220%;background-position:0 50%;transition:background-position .7s,transform .2s}
-.btn-holo:hover{background-position:100% 50%;transform:translateY(-2px)}
-.btn-ghost{display:inline-block;padding:14px 30px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
-.btn-ghost:hover{background:var(--glass);transform:translateY(-2px)}
-.holo{position:relative;aspect-ratio:16 / 9;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 34px 60px -26px rgba(70,80,160,.5);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--holo);background-size:100% 100%,220% 220%;background-position:0 0,var(--mx) var(--my);transition:transform .25s ease-out}
-.holo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.24) 7px 8px);mix-blend-mode:overlay;opacity:.75}
-.col{border-top:2px solid transparent;border-image:var(--holo) 1;padding-top:26px}
-.follow{display:block;box-sizing:border-box;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--glass);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
-.follow:hover{transform:translateY(-3px);border-color:#9BE6E0;box-shadow:0 24px 44px -24px rgba(80,90,170,.55)}
-@media (prefers-reduced-motion: reduce){#top,.navlink,.theme-toggle,.btn-holo,.btn-ghost,.holo,.follow{transition:none}}
-.field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
-.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif}
-.field textarea{resize:vertical}
-.field input:focus-visible,.field textarea:focus-visible,.send:focus-visible,.check input:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 28px;font-size:16px}
-.check input{width:18px;height:18px;margin:4px 0 0;accent-color:#8F7CFF}
-.send{border:0;cursor:pointer;font-family:inherit}
-.send:disabled{opacity:.6;cursor:wait}
-</style>
-<style>
-body{background:#F3F6FB}
-html:has(#theme:checked) body{background:#0D1324}
-</style>
-<style>.ico{width:26px;height:26px;display:inline-block;vertical-align:middle}</style>
-<style>
-.menu{position:relative}
-.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:" ▾"}
-.menu[open] summary::after{content:" ▴"}
-.menu summary:focus-visible{outline:3px solid #8F7CFF;outline-offset:3px}
-.panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:200px;padding:8px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 18px 40px rgba(29,40,64,.2)}
-</style>
-<style>header{position:relative;z-index:20}</style>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<style>
-header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(46px,8vw,68px)!important;line-height:1.3;letter-spacing:0!important;padding:0 8px!important;white-space:nowrap;background:linear-gradient(100deg,#6C55E0,#0E8C86,#C2487A,#6C55E0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
-#top:has(#theme:checked) header .brand{background-image:linear-gradient(100deg,#BDB4FF,#9BE6E0,#FFD3C4,#BDB4FF)}
-@media (prefers-reduced-motion: no-preference){header .brand{animation:shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Tapan Films</title>
+    <meta name="description" content="Meet Tapan, travel filmmaker and visual storyteller.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cinematic: {
+                            dark: '#0a0a0c',
+                            card: '#16161a',
+                            accent: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
+<body class="bg-cinematic-dark text-gray-100 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between pt-20">
 
-<div class="mesh" style="min-height:100vh">
-<header style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
-<nav style="display:flex;align-items:center;gap:18px">
-<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
-<details class="menu"><summary>Menu</summary><div class="panel">
-<a class="navlink" href="profile.html" aria-current="page">Profile</a>
-<a class="navlink" href="gallery.html">Gallery</a>
-<a class="navlink" href="contact.html">Contact</a>
-<a class="navlink" href="account.html">Owner login</a>
-</div></details>
-<input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
-<script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
-<label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
-</nav>
-</header>
-<main style="max-width:960px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 88px">
-<div id="photo" style="width:168px;height:168px;border-radius:50%;background:var(--holo);background-size:cover;background-position:center"></div>
-<h1 id="name" style="margin:24px 0 0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.15;font-size:clamp(44px,6vw,72px)">Aan</h1>
-<p id="tagline" style="margin:8px 0 0;font-size:21px;color:var(--muted)">Travel filmmaker</p>
-<p id="about" style="margin:32px 0;max-width:640px;font-size:21px;white-space:pre-line">Life is a journey, and I’m filming it.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn-holo" id="youtube" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="btn-ghost" id="instagram" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
-<a class="btn-ghost" href="contact.html">Contact me</a>
-</div>
-<div id="details" style="margin-top:56px;max-width:640px"></div>
-</main>
-<footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
-</div>
-</div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-(function () {
-  var box = document.getElementById('theme');
-  box.addEventListener('change', function () {
-    try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
-  });
-  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-  if (!db) return;
-  function el(id) { return document.getElementById(id); }
-  db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
-    var d = r.data && r.data.data;
-    if (!d) return;
-    ['name', 'tagline', 'about'].forEach(function (k) { if (d[k]) el(k).textContent = d[k]; });
-    ['youtube', 'instagram'].forEach(function (k) { if (/^https:\/\//.test(d[k] || '')) el(k).href = d[k]; });
-    if (d.photo) el('photo').style.backgroundImage = 'url("' + encodeURI(d.photo) + '")';
-    (d.details || '').split('\n').forEach(function (line) {
-      if (!line.trim()) return;
-      var p = document.createElement('p');
-      p.className = 'col';
-      p.textContent = line;
-      el('details').appendChild(p);
-    });
-  });
-})();
-</script>
-<script>
-(function () {
-  var menu = document.querySelector('.menu');
-  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-  });
-})();
-</script>
-<script src="bg.js"></script>
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cinematic-dark/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-wider uppercase bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                Tapan<span class="text-white">.films</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide items-center">
+                <a href="index.html#about" class="hover:text-amber-400 transition-colors">About</a>
+                <a href="index.html#portfolio" class="hover:text-amber-400 transition-colors">Films</a>
+                <a href="profile.html" class="text-amber-400 font-semibold">Profile</a>
+                <a href="gallery.html" class="hover:text-amber-400 transition-colors">Gallery</a>
+                <a href="contact.html" class="hover:text-amber-400 transition-colors">Contact</a>
+                <a href="account.html" class="hover:text-amber-400 transition-colors">Owner</a>
+            </nav>
+            <a href="contact.html" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-semibold text-sm transition-all shadow-lg shadow-amber-500/20">
+                Let's Talk
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cinematic-card border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="index.html#about" class="block py-2 text-gray-300 hover:text-amber-400">About</a>
+            <a href="index.html#portfolio" class="block py-2 text-gray-300 hover:text-amber-400">Films</a>
+            <a href="profile.html" class="block py-2 text-amber-400 font-semibold">Profile</a>
+            <a href="gallery.html" class="block py-2 text-gray-300 hover:text-amber-400">Gallery</a>
+            <a href="contact.html" class="block py-2 text-gray-300 hover:text-amber-400">Contact</a>
+            <a href="account.html" class="block py-2 text-gray-300 hover:text-amber-400">Owner Login</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-12">
+            <div id="photo" class="w-40 h-40 rounded-full bg-cinematic-card border-2 border-amber-500/50 bg-cover bg-center shadow-2xl flex-shrink-0"></div>
+            <div>
+                <h1 id="name" class="text-4xl sm:text-6xl font-bold tracking-tight mb-2">Tapan</h1>
+                <p id="tagline" class="text-xl text-amber-400 font-medium">Travel Filmmaker & Storyteller</p>
+            </div>
+        </div>
+
+        <p id="about" class="text-gray-300 text-lg font-light leading-relaxed max-w-3xl mb-12 whitespace-pre-line">
+            Life is a journey, and I’m filming it across continents to tell compelling human stories and showcase breathtaking landscapes.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-16">
+            <a id="youtube" href="https://www.youtube.com/@AanRoams" target="_blank" class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-semibold transition-all shadow-lg shadow-amber-500/20 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>YouTube</span>
+            </a>
+            <a id="instagram" href="https://www.instagram.com/aanroams" target="_blank" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 font-semibold transition-all flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Instagram</span>
+            </a>
+            <a href="contact.html" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 font-semibold transition-all">
+                Contact Me
+            </a>
+        </div>
+
+        <div id="details" class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12 px-4 text-center text-gray-500 text-sm mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <p>&copy; 2026 Tapan Films. All rights reserved.</p>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="index.html" class="hover:text-amber-400 transition-colors">Home</a>
+                <a href="gallery.html" class="hover:text-amber-400 transition-colors">Gallery</a>
+                <a href="contact.html" class="hover:text-amber-400 transition-colors">Contact</a>
+                <a href="account.html" class="hover:text-amber-400 transition-colors">Owner</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script>
+    (function () {
+      var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+      if (!db) return;
+      var el = function(id) { return document.getElementById(id); };
+      db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
+        var d = r.data && r.data.data;
+        if (!d) return;
+        ['name', 'tagline', 'about'].forEach(function (k) { if (d[k]) el(k).textContent = d[k]; });
+        ['youtube', 'instagram'].forEach(function (k) { if (/^https:\/\//.test(d[k] || '')) el(k).href = d[k]; });
+        if (d.photo) el('photo').style.backgroundImage = 'url("' + encodeURI(d.photo) + '")';
+        (d.details || '').split('\n').forEach(function (line) {
+          if (!line.trim()) return;
+          var div = document.createElement('div');
+          div.className = 'bg-cinematic-card border border-white/10 p-5 rounded-2xl';
+          div.innerHTML = '<p class="text-gray-200 font-medium">' + line + '</p>';
+          el('details').appendChild(div);
+        });
+      });
+    })();
+    </script>
+    <script src="bg.js"></script>
 </body>
 </html>
