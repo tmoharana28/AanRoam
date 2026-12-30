@@ -1,123 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="scroll-behavior:smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aan Roams</title>
-<meta name="description" content="Aan Roams is a travel filmmaking project about places, people and everyday moments. Follow along on YouTube and Instagram.">
+<title>Aan Roams — Travel Filmmaking Portfolio</title>
+<meta name="description" content="Aan Roams is a travel filmmaking project about places, people and everyday moments. Follow along on YouTube and Instagram."&gt;
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cinematic.css">
 <style>
-body{margin:0}
-#top{--bg:#F3F6FB;--text:#1D2840;--muted:#44526E;--line:rgba(29,40,64,.3);--glass:rgba(255,255,255,.6);--holo:linear-gradient(115deg,#BDB4FF 0%,#9BE6E0 25%,#FFD3C4 50%,#BCE0FF 75%,#F5C2E7 100%);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(189,180,255,.5),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(155,230,224,.5),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,211,196,.45),transparent 70%);--band:linear-gradient(180deg,rgba(189,180,255,0),rgba(189,180,255,.24));background:var(--bg);color:var(--text);transition:background .4s,color .4s}
-#top:has(#theme:checked){--bg:#0D1324;--text:#E6ECF8;--muted:#AAB7D4;--line:rgba(230,236,248,.4);--glass:rgba(255,255,255,.06);--mesh:radial-gradient(55% 55% at 12% 20%,rgba(130,115,255,.3),transparent 70%),radial-gradient(45% 50% at 88% 28%,rgba(60,200,200,.22),transparent 70%),radial-gradient(50% 40% at 55% 68%,rgba(255,150,130,.18),transparent 70%);--band:linear-gradient(180deg,rgba(130,115,255,0),rgba(130,115,255,.16))}
-a{color:inherit}
-a:focus-visible,#theme:focus-visible + .theme-toggle{outline:3px solid #8F7CFF;outline-offset:4px}
-.mesh{background:var(--mesh)}
-.navlink{display:inline-block;padding:12px 6px;text-decoration:none;font-weight:600;font-size:16px;background-image:linear-gradient(#8F7CFF,#8F7CFF);background-repeat:no-repeat;background-position:6px calc(100% - 8px);background-size:0 2px;transition:background-size .25s}
-.navlink:hover{background-size:calc(100% - 12px) 2px}
-.theme-toggle{display:inline-flex;align-items:center;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
-.theme-toggle:hover{background:var(--glass)}
-.to-dark,.to-light{align-items:center;gap:8px}
-.to-dark{display:inline-flex}
-.to-light{display:none}
-#top:has(#theme:checked) .to-dark{display:none}
-#top:has(#theme:checked) .to-light{display:inline-flex}
-.btn-holo{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;color:#1D2840;background:var(--holo);background-size:220% 220%;background-position:0 50%;transition:background-position .7s,transform .2s}
-.btn-holo:hover{background-position:100% 50%;transform:translateY(-2px)}
-.btn-ghost{display:inline-block;padding:14px 30px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s}
-.btn-ghost:hover{background:var(--glass);transform:translateY(-2px)}
-.holo{position:relative;aspect-ratio:16 / 9;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 34px 60px -26px rgba(70,80,160,.5);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--holo);background-size:100% 100%,220% 220%;background-position:0 0,var(--mx) var(--my);transition:transform .25s ease-out}
-.holo::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.24) 7px 8px);mix-blend-mode:overlay;opacity:.75}
-.col{border-top:2px solid transparent;border-image:var(--holo) 1;padding-top:26px}
-.follow{display:block;box-sizing:border-box;padding:30px;border:1px solid var(--line);border-radius:26px;background:var(--glass);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
-.follow:hover{transform:translateY(-3px);border-color:#9BE6E0;box-shadow:0 24px 44px -24px rgba(80,90,170,.55)}
-@media (prefers-reduced-motion: reduce){#top,.navlink,.theme-toggle,.btn-holo,.btn-ghost,.holo,.follow{transition:none}}
-</style>
-<style>
-body{background:#F3F6FB}
-html:has(#theme:checked) body{background:#0D1324}
-</style>
-<style>
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.2s,transform 6s linear}
-.slide.on{opacity:1;transform:scale(1.08)}
-.holo.has-photos::after{display:none}
-.pause{position:absolute;right:14px;bottom:14px;z-index:2;padding:7px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.85);color:#1D2840;font:600 14px 'Figtree',system-ui,sans-serif;cursor:pointer}
-@media (prefers-reduced-motion: reduce){.slide,.slide.on{transition:none;transform:none}}
-</style>
-<style>
-@media (prefers-reduced-motion: no-preference){
-.reveal{opacity:0;translate:0 36px;transition:opacity .9s ease,translate .9s ease}
-.reveal.in{opacity:1;translate:0 0}
-header{animation:drop .8s ease both}
-.btn-holo,.btn-ghost{transition:translate .25s ease,box-shadow .25s ease}
-.btn-holo:hover,.btn-ghost:hover{translate:0 -3px;box-shadow:0 10px 24px rgba(29,40,64,.18)}
-#me-photo{animation:float 6s ease-in-out infinite}
-@keyframes drop{from{opacity:0;translate:0 -20px}}
-@keyframes float{50%{translate:0 -10px}}
-}
-</style>
-<style>.ico{width:26px;height:26px;display:inline-block;vertical-align:middle}</style>
-<style>
-.menu{position:relative}
-.menu summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:10px 18px;border:1px solid var(--line);border-radius:999px}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:" ▾"}
-.menu[open] summary::after{content:" ▴"}
-.menu summary:focus-visible{outline:3px solid #8F7CFF;outline-offset:3px}
-.panel{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:200px;padding:8px 20px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 18px 40px rgba(29,40,64,.2)}
-</style>
-<style>header{position:relative;z-index:20}</style>
-<style>
-.holo.has-photos{border:0!important;box-shadow:none!important;background:transparent!important;
--webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
--webkit-mask-composite:source-in;mask-composite:intersect}
-.holo .pause{right:14%;bottom:16%}
-#me-photo{box-shadow:none!important;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
-</style>
-<style>div:has(>h3>a.more){position:relative;cursor:pointer}.more{text-decoration:none}.more::after{content:"";position:absolute;inset:0}div:has(>h3>a.more):hover h3{text-decoration:underline}</style>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-<style>
-header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!important;font-size:clamp(46px,8vw,68px)!important;line-height:1.3;letter-spacing:0!important;padding:0 8px!important;white-space:nowrap;background:linear-gradient(100deg,#6C55E0,#0E8C86,#C2487A,#6C55E0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
-#top:has(#theme:checked) header .brand{background-image:linear-gradient(100deg,#BDB4FF,#9BE6E0,#FFD3C4,#BDB4FF)}
-@media (prefers-reduced-motion: no-preference){header .brand{animation:shine 8s linear infinite}@keyframes shine{to{background-position:-300% 0}}}
+.section-pad{padding:96px clamp(20px,5vw,56px);max-width:1300px;margin:0 auto}
+.section-title{font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 36px}
+#viewer{padding:0;border:0;border-radius:24px;width:min(1000px,94vw);max-height:94vh;background:var(--bg);color:var(--text);backdrop-filter:blur(20px)}
+#viewer::backdrop{background:rgba(3,5,11,.85)}
+.field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
+.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif;backdrop-filter:blur(12px)}
+.field textarea{resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible,.send:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
+.send{border:0;cursor:pointer;font-family:inherit}
+.send:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
 
 <div class="mesh" style="padding-bottom:40px">
-<header style="max-width:1200px;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a class="brand" href="#top" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
-<nav style="display:flex;align-items:center;gap:18px">
-<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+<header>
+<a class="brand" href="#home" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
+<nav>
+<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" style="width:24px;height:24px;display:inline-block;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
+<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" style="width:24px;height:24px;display:inline-block;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
 <details class="menu"><summary>Menu</summary><div class="panel">
-<a class="navlink" href="profile.html">Profile</a>
-<a class="navlink" href="gallery.html">Gallery</a>
-<a class="navlink" href="contact.html">Contact</a>
+<a class="navlink" href="#home">Home</a>
+<a class="navlink" href="#profile">Profile</a>
+<a class="navlink" href="#gallery">Gallery</a>
+<a class="navlink" href="#places">Places</a>
+<a class="navlink" href="#people">People</a>
+<a class="navlink" href="#moments">Moments</a>
+<a class="navlink" href="#contact">Contact</a>
 <a class="navlink" href="account.html">Owner login</a>
 </div></details>
 <input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
 <script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
-<label class="theme-toggle" for="theme"><span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark mode</span><span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light mode</span></label>
+<label class="theme-toggle" for="theme">
+  <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark</span>
+  <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light</span>
+</label>
 </nav>
 </header>
 
-<section style="max-width:1200px;margin:0 auto;padding:48px clamp(20px,5vw,48px) 56px;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+<!-- HOME / HERO SECTION -->
+<section id="home" style="max-width:1300px;margin:0 auto;padding:48px clamp(20px,5vw,56px) 64px;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 440px;min-width:0">
-<h1 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(44px,6.2vw,78px);line-height:1.06;letter-spacing:-0.025em">Life is a journey, and I’m filming it.</h1>
-<p style="margin:28px 0 38px;max-width:460px;font-size:21px;color:var(--muted)">Follow along for places, people and everyday moments.</p>
+<h1 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(44px,6.5vw,82px);line-height:1.06;letter-spacing:-0.025em">Life is a journey, and I’m filming it.</h1>
+<p style="margin:28px 0 38px;max-width:480px;font-size:21px;color:var(--muted)">Follow along for places, people and everyday moments.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn-holo" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="btn-ghost" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+<a class="btn-holo" href="#contact">Get in touch</a>
+<a class="btn-ghost" href="#gallery">Explore Gallery</a>
 </div>
 </div>
 <div id="holoWrap" style="flex:1 1 440px;min-width:0;--mx:50%;--my:50%">
 <div class="holo" id="holo" style="transform:perspective(1000px) rotateX(0deg) rotateY(0deg)">
-<svg viewBox="0 0 640 360" style="position:absolute;top:0;left:0;width:100%;height:100%;transform:translate(calc((var(--mx) - 50%) * -0.06),calc((var(--my) - 50%) * -0.06)) scale(1.06);transition:transform .25s ease-out" role="img" aria-label="A soft landscape with a dotted route that leads to a play button">
+<svg viewBox="0 0 640 360" style="position:absolute;top:0;left:0;width:100%;height:100%;transform:translate(calc((var(--mx) - 50%) * -0.06),calc((var(--my) - 50%) * -0.06)) scale(1.06);transition:transform .25s ease-out" role="img" aria-label="Landscape route">
 <circle cx="500" cy="80" r="26" fill="#FFFFFF" fill-opacity="0.75"></circle>
 <path d="M0 250 C 120 210, 220 260, 340 235 S 540 200, 640 230 L 640 360 L 0 360 Z" fill="#FFFFFF" fill-opacity="0.28"></path>
 <path d="M0 290 C 140 255, 260 305, 380 280 S 560 262, 640 285 L 640 360 L 0 360 Z" fill="#FFFFFF" fill-opacity="0.4"></path>
@@ -126,8 +73,6 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
 <circle cx="230" cy="205" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
 <circle cx="400" cy="215" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
 <circle cx="580" cy="160" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
-<circle cx="320" cy="130" r="36" fill="#FFFFFF" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="2"></circle>
-<path d="M 309 113 L 309 147 L 338 130 Z" fill="#1D2840"></path>
 </svg>
 <p style="position:absolute;left:26px;bottom:20px;margin:0;color:#1D2840;font-weight:600;font-size:18px">The first film is on its way</p>
 </div>
@@ -135,154 +80,276 @@ header .brand{font-family:'Great Vibes',cursive!important;font-weight:400!import
 </section>
 </div>
 
-<section style="max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,48px) 104px">
-<h2 style="margin:0 0 48px;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-0.02em">What you’ll see here</h2>
-<div style="display:flex;flex-wrap:wrap;gap:48px">
-<div class="col" style="flex:1 1 260px;min-width:0">
-<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
-<h3 style="margin:16px 0 8px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a class="more" href="story.html?topic=places">Places →</a></h3>
-<p style="margin:0;color:var(--muted)">Streets, stations, viewpoints and the roads in between.</p>
+<!-- PROFILE SECTION -->
+<section id="profile" class="section-pad">
+<div style="display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center">
+<div>
+<div id="profile-photo" style="width:180px;height:180px;border-radius:50%;background:var(--holo);background-size:cover;background-position:center;box-shadow:0 20px 40px rgba(0,0,0,.15)"></div>
 </div>
-<div class="col" style="flex:1 1 260px;min-width:0">
-<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M5.5 20 C5.5 15.5 8.5 13.5 12 13.5 S18.5 15.5 18.5 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
-<h3 style="margin:16px 0 8px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a class="more" href="story.html?topic=people">People →</a></h3>
-<p style="margin:0;color:var(--muted)">The ones I meet along the way, and the stories they carry.</p>
+<div style="flex:1 1 500px;min-width:0">
+<h2 class="section-title" style="margin-bottom:16px">About Aan</h2>
+<p id="profile-tagline" style="font-size:22px;font-weight:600;color:var(--muted);margin:0 0 20px">Travel filmmaker</p>
+<p id="profile-about" style="font-size:19px;margin:0 0 28px;white-space:pre-line">Life is a journey, and I’m filming it. I’m just getting started with travel filmmaking. The idea is simple: live life fully and capture all of it.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<a class="btn-holo" href="https://www.youtube.com/@AanRoams">YouTube</a>
+<a class="btn-ghost" href="https://www.instagram.com/aanroams">Instagram</a>
 </div>
-<div class="col" style="flex:1 1 260px;min-width:0">
-<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 H21 M7.5 17 A4.5 4.5 0 0 1 16.5 17 M12 6 V8 M5.6 9.6 L7 11 M18.4 9.6 L17 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
-<h3 style="margin:16px 0 8px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a class="more" href="story.html?topic=moments">Everyday moments →</a></h3>
-<p style="margin:0;color:var(--muted)">Quiet mornings, long walks and the small details that make a place feel real.</p>
+</div>
+</div>
+<div id="profile-details" style="margin-top:48px;max-width:700px"></div>
+</section>
+
+<!-- STORIES / CATEGORIES SECTION -->
+<section style="max-width:1300px;margin:0 auto;padding:72px clamp(20px,5vw,56px)">
+<h2 class="section-title">What you’ll see here</h2>
+<div style="display:flex;flex-wrap:wrap;gap:36px">
+<div id="places" class="col" style="flex:1 1 300px;min-width:0">
+<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#places" style="text-decoration:none">Places →</a></h3>
+<p id="story_places" style="margin:0 0 20px;color:var(--muted)">Streets, stations, viewpoints and the roads in between.</p>
+</div>
+<div id="people" class="col" style="flex:1 1 300px;min-width:0">
+<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#people" style="text-decoration:none">People →</a></h3>
+<p id="story_people" style="margin:0 0 20px;color:var(--muted)">The ones I meet along the way, and the stories they carry.</p>
+</div>
+<div id="moments" class="col" style="flex:1 1 300px;min-width:0">
+<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#moments" style="text-decoration:none">Everyday moments →</a></h3>
+<p id="story_moments" style="margin:0 0 20px;color:var(--muted)">Quiet mornings, long walks and the small details that make a place feel real.</p>
 </div>
 </div>
 </section>
 
-<section style="background:var(--band)">
-<div style="max-width:1200px;margin:0 auto;padding:96px clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;gap:40px 72px">
-<div style="flex:1 1 300px;min-width:0">
-<h2 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-0.02em">Hi, I’m Aan.</h2>
-<img id="me-photo" alt="Aan" hidden style="width:220px;height:220px;margin-top:28px;border-radius:50%;object-fit:cover;box-shadow:0 18px 40px rgba(29,40,64,.18)">
-</div>
-<div style="flex:2 1 400px;min-width:0;max-width:640px">
-<p style="margin:0 0 20px;font-size:21px">I’m just getting started with travel filmmaking. The idea is simple: live life fully and capture all of it, the places I go, the people I meet and the days in between.</p>
-<p style="margin:0;color:var(--muted)">This site is home base for everything I film. The first film is coming soon.</p>
-</div>
-</div>
+<!-- GALLERY SECTION -->
+<section id="gallery" class="section-pad">
+<h2 class="section-title">Gallery</h2>
+<p id="gallery-status" role="status" style="font-weight:600;margin-bottom:24px"></p>
+<div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:24px"></div>
 </section>
 
-<section style="max-width:1200px;margin:0 auto;padding:96px clamp(20px,5vw,48px) 88px">
-<h2 style="margin:0 0 48px;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-0.02em">Follow along</h2>
-<div style="display:flex;flex-wrap:wrap;gap:32px">
-<a class="follow" href="https://www.youtube.com/@AanRoams" style="flex:1 1 320px;min-width:0">
-<span role="img" aria-label="YouTube" style="display:block"><svg style="width:56px;height:56px" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></span>
-<span style="display:block;margin-top:6px;font-weight:600">@AanRoams</span>
-<span style="display:block;color:var(--muted)">Watch the films</span>
-</a>
-<a class="follow" href="https://www.instagram.com/aanroams" style="flex:1 1 320px;min-width:0">
-<span role="img" aria-label="Instagram" style="display:block"><svg style="width:56px;height:56px" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-<span style="display:block;margin-top:6px;font-weight:600">@aanroams</span>
-<span style="display:block;color:var(--muted)">Follow the moments</span>
-</a>
-</div>
+<!-- CONTACT SECTION -->
+<section id="contact" class="section-pad" style="max-width:900px">
+<h2 class="section-title">Get in touch</h2>
+<p style="font-size:20px;color:var(--muted);margin-bottom:32px">Send a message and say hello: a place to visit, a story to share or an idea for a film.</p>
+<form id="contact-form" style="background:var(--glass);padding:36px;border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(20px)">
+<label class="field">Name<input name="name" autocomplete="name" required></label>
+<label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+<label class="field">Message<textarea name="message" maxlength="2000" rows="5" required></textarea></label>
+<button class="btn-holo send" type="submit">Send message</button>
+<p id="contact-status" role="status" style="min-height:1.6em;margin:18px 0 0;font-weight:600"></p>
+</form>
 </section>
 
-<footer style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 48px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
+<!-- FOOTER -->
+<footer style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,56px) 64px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
 
 </div>
-<script>
-(function () {
-  var box = document.getElementById('theme');
-  box.addEventListener('change', function () {
-    try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
-  });
-  var wrap = document.getElementById('holoWrap');
-  var card = document.getElementById('holo');
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function tilt(mx, my) {
-    wrap.style.setProperty('--mx', mx + '%');
-    wrap.style.setProperty('--my', my + '%');
-    var rx = calm ? 0 : ((50 - my) / 50) * 7;
-    var ry = calm ? 0 : ((mx - 50) / 50) * 9;
-    card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-  }
-  wrap.addEventListener('pointermove', function (e) {
-    var r = wrap.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    var x = Math.min(100, Math.max(0, Math.round((e.clientX - r.left) / r.width * 100)));
-    var y = Math.min(100, Math.max(0, Math.round((e.clientY - r.top) / r.height * 100)));
-    tilt(x, y);
-  });
-  wrap.addEventListener('pointerleave', function () { tilt(50, 50); });
-})();
-</script>
+
+<!-- PHOTO VIEWER MODAL -->
+<dialog id="viewer" aria-label="Photo viewer">
+<div style="padding:24px;text-align:center">
+<div id="stage" style="overflow:auto;height:60vh"><img id="big" alt="Enlarged photo" style="display:block;margin:0 auto"></div>
+<div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+<button id="zout" aria-label="Zoom out" class="btn-ghost send" type="button" style="padding:8px 20px">−ovat</button>
+<button id="zfit" class="btn-ghost send" type="button" style="padding:8px 20px">Fit</button>
+<button id="zin" aria-label="Zoom in" class="btn-ghost send" type="button" style="padding:8px 20px">+</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:20px">
+<label>Size <select id="size" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)"></select></label>
+<button type="button" id="save" class="btn-holo send">Download</button>
+<button type="button" id="close" class="btn-ghost send">Close</button>
+</div>
+<p id="note" role="status" style="margin:12px 0 0"></p>
+<div style="max-width:600px;margin:24px auto 0;text-align:left">
+<h3 style="font-size:24px;margin-bottom:16px">Comments</h3>
+<div id="comments" style="margin-bottom:20px"></div>
+<form id="say">
+<label class="field">Your name<input name="who" maxlength="60" required></label>
+<label class="field">Comment<textarea name="text" rows="3" maxlength="500" required></textarea></label>
+<button class="btn-holo send" type="submit">Post comment</button>
+<p id="cnote" role="status" style="margin-top:12px"></p>
+</form>
+</div>
+</div>
+</dialog>
+
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
-  if (!window.supabase || !SUPABASE_URL || !SUPABASE_KEY) return;
-  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  var bucket = db.storage.from('media');
+  var box = document.getElementById('theme');
+  if (box) box.addEventListener('change', function () {
+    try { localStorage.setItem('aan-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  var db = (window.supabase && SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  if (!db) return;
+
+  // Load Profile & Stories
   db.from('profile').select('data').eq('id', 1).maybeSingle().then(function (r) {
-    var photo = r.data && r.data.data && r.data.data.photo;
-    if (!photo) return;
-    var img = document.getElementById('me-photo');
-    img.onload = function () { img.hidden = false; };
-    img.src = photo;
+    var d = r.data && r.data.data;
+    if (!d) return;
+    if (d.name) document.querySelector('.brand').textContent = d.name;
+    if (d.tagline) document.getElementById('profile-tagline').textContent = d.tagline;
+    if (d.about) document.getElementById('profile-about').textContent = d.about;
+    if (d.photo) document.getElementById('profile-photo').style.backgroundImage = 'url("' + encodeURI(d.photo) + '")';
+    if (d.story_places) document.getElementById('story_places').textContent = d.story_places;
+    if (d.story_people) document.getElementById('story_people').textContent = d.story_people;
+    if (d.story_moments) document.getElementById('story_moments').textContent = d.story_moments;
+
+    var detailsEl = document.getElementById('profile-details');
+    (d.details || '').split('\n').forEach(function (line) {
+      if (!line.trim()) return;
+      var p = document.createElement('p');
+      p.className = 'col';
+      p.textContent = line;
+      detailsEl.appendChild(p);
+    });
   });
-  var card = document.getElementById('holo');
+
+  // Load Gallery
+  var grid = document.getElementById('grid'), galleryStatus = document.getElementById('gallery-status');
+  var bucket = db.storage.from('media');
+  var dialog = document.getElementById('viewer'), big = document.getElementById('big'), size = document.getElementById('size');
+  var save = document.getElementById('save'), note = document.getElementById('note'), current = null;
+
+  function showPhoto(url, name) {
+    var item = current = { name: name.replace(/^([a-z]+_)?\d+-/, '') };
+    big.src = url;
+    size.length = 0;
+    size.disabled = save.disabled = true;
+    note.textContent = 'Loading…';
+    dialog.showModal();
+    zoom = 1;
+    photo = name;
+    document.getElementById('say').elements.text.value = '';
+    cnote.textContent = '';
+    loadComments();
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (blob) {
+      return createImageBitmap(blob).then(function (bmp) {
+        if (current !== item) return;
+        item.blob = blob;
+        item.bmp = bmp;
+        var long = Math.max(bmp.width, bmp.height);
+        size.add(new Option('Original (' + bmp.width + ' × ' + bmp.height + ')', long));
+        if (blob.type !== 'image/gif') [2560, 1920, 1280, 640].forEach(function (n) {
+          if (n < long) size.add(new Option(Math.round(bmp.width * n / long) + ' × ' + Math.round(bmp.height * n / long), n));
+        });
+        size.disabled = save.disabled = false;
+        note.textContent = '';
+      });
+    }).catch(function () { note.textContent = 'This photo could not be prepared for download.'; });
+  }
+
+  function give(blob, name) {
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+  }
+
+  save.onclick = function () {
+    var item = current, long = Math.max(item.bmp.width, item.bmp.height), n = Number(size.value);
+    if (n === long) { give(item.blob, item.name); return; }
+    var c = document.createElement('canvas');
+    c.width = Math.round(item.bmp.width * n / long);
+    c.height = Math.round(item.bmp.height * n / long);
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(item.bmp, 0, 0, c.width, c.height);
+    c.toBlob(function (out) {
+      if (out) give(out, item.name.replace(/\.[^.]+$/, '') + '-' + c.width + 'x' + c.height + '.jpg');
+      else note.textContent = 'Could not resize. Try the original size.';
+    }, 'image/jpeg', 0.92);
+  };
+
+  document.getElementById('close').onclick = function () { dialog.close(); };
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  var stage = document.getElementById('stage'), zoom = 1, photo = '';
+  var list = document.getElementById('comments'), form2 = document.getElementById('say'), cnote = document.getElementById('cnote');
+
+  function applyZoom() {
+    if (!big.naturalWidth) return;
+    var fit = Math.min(stage.clientWidth / big.naturalWidth, stage.clientHeight / big.naturalHeight);
+    big.style.width = Math.floor(big.naturalWidth * fit * zoom) + 'px';
+    big.style.cursor = zoom > 1 ? 'zoom-out' : 'zoom-in';
+  }
+  function setZoom(z) { zoom = Math.min(5, Math.max(1, z)); applyZoom(); }
+  big.onload = applyZoom;
+  big.ondblclick = function () { setZoom(zoom > 1 ? 1 : 2.5); };
+  document.getElementById('zin').onclick = function () { setZoom(zoom + 0.5); };
+  document.getElementById('zout').onclick = function () { setZoom(zoom - 0.5); };
+  document.getElementById('zfit').onclick = function () { setZoom(1); };
+
+  function loadComments() {
+    var key = photo;
+    list.textContent = 'Loading…';
+    db.from('comments').select('*').eq('photo', key).order('created_at').limit(200).then(function (r) {
+      if (key !== photo) return;
+      if (r.error) { list.textContent = 'Comments are not available yet.'; return; }
+      list.textContent = r.data.length ? '' : 'No comments yet.';
+      r.data.forEach(function (c) {
+        var p = document.createElement('p');
+        p.style.cssText = 'white-space:pre-line;overflow-wrap:anywhere';
+        p.textContent = c.name + ', ' + new Date(c.created_at).toLocaleDateString() + '\n' + c.comment;
+        list.appendChild(p);
+      });
+    });
+  }
+
+  form2.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form2.querySelector('button');
+    button.disabled = true;
+    db.from('comments').insert({ photo: photo, name: form2.elements.who.value.trim(), comment: form2.elements.text.value.trim() }).then(function (r) {
+      button.disabled = false;
+      if (r.error) { cnote.textContent = 'Your comment was not posted.'; return; }
+      form2.elements.text.value = '';
+      cnote.textContent = 'Comment posted.';
+      loadComments();
+    });
+  });
+
   bucket.list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } }).then(function (r) {
-    if (r.error) return;
-    var photos = r.data.filter(function (f) { return f.id && /\.(jpe?g|png|webp|gif)$/i.test(f.name); }).slice(0, 8);
-    if (!photos.length) return;
-    var slides = photos.map(function (f) {
-      var img = document.createElement('img');
-      img.className = 'slide';
-      img.alt = 'Photo from Aan Roams';
-      img.src = bucket.getPublicUrl(f.name).data.publicUrl;
-      return img;
+    if (r.error) { galleryStatus.textContent = 'The gallery did not load: ' + r.error.message; return; }
+    var items = r.data.filter(function (f) { return f.id; });
+    grid.textContent = '';
+    if (!items.length) galleryStatus.textContent = 'No photos or videos yet.';
+    items.forEach(function (f) {
+      var video = /\.(mp4|webm)$/i.test(f.name);
+      var el = document.createElement(video ? 'video' : 'img');
+      el.src = bucket.getPublicUrl(f.name).data.publicUrl;
+      if (video) { el.controls = true; el.preload = 'metadata'; } else { el.alt = 'Photo from Aan Roams'; el.loading = 'lazy'; }
+      el.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--glass)';
+      var box = document.createElement('div');
+      box.appendChild(el);
+      if (!video) {
+        var url = el.src;
+        el.style.cursor = 'zoom-in';
+        el.onclick = function () { showPhoto(url, f.name); };
+      }
+      grid.appendChild(box);
     });
-    card.textContent = '';
-    card.classList.add('has-photos');
-    slides.forEach(function (img) { card.appendChild(img); });
-    var i = 0;
-    slides[0].classList.add('on');
-    if (slides.length < 2) return;
-    var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'pause';
-    button.textContent = paused ? 'Play' : 'Pause';
-    button.onclick = function () { paused = !paused; button.textContent = paused ? 'Play' : 'Pause'; };
-    card.appendChild(button);
-    setInterval(function () {
-      if (paused) return;
-      slides[i].classList.remove('on');
-      i = (i + 1) % slides.length;
-      slides[i].classList.add('on');
-    }, 4500);
   });
-})();
-</script>
-<script>
-(function () {
-  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+
+  // Contact Form
+  var contactForm = document.getElementById('contact-form'), contactStatus = document.getElementById('contact-status'), contactBtn = contactForm.querySelector('button');
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = contactForm.elements;
+    contactBtn.disabled = true;
+    contactStatus.textContent = 'Sending…';
+    db.from('messages').insert({ name: el.name.value, email: el.email.value, message: el.message.value }).then(function (r) {
+      contactBtn.disabled = false;
+      if (r.error) { contactStatus.textContent = 'Your message was not sent. Please try again.'; return; }
+      contactForm.reset();
+      contactStatus.textContent = 'Message sent. Thank you!';
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('section > div, section > h2, footer').forEach(function (el) {
-    el.classList.add('reveal');
-    seen.observe(el);
   });
-})();
-</script>
-<script>
-(function () {
-  var menu = document.querySelector('.menu');
-  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-  });
+
 })();
 </script>
 <script src="bg.js"></script>
