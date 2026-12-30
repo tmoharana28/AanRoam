@@ -4,148 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aan Roams — Travel Filmmaking Portfolio</title>
-<meta name="description" content="Aan Roams is a travel filmmaking project about places, people and everyday moments. Follow along on YouTube and Instagram."&gt;
+<meta name="description" content="Aan Roams is a travel filmmaking project about places, people and everyday moments. Follow along on YouTube and Instagram.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Figtree:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&family=Figtree:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="cinematic.css">
 <style>
-.section-pad{padding:96px clamp(20px,5vw,56px);max-width:1300px;margin:0 auto}
-.section-title{font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 36px}
-#viewer{padding:0;border:0;border-radius:24px;width:min(1000px,94vw);max-height:94vh;background:var(--bg);color:var(--text);backdrop-filter:blur(20px)}
+#viewer{padding:0;border:0;border-radius:24px;width:min(1000px,94vw);max-height:94vh;background:var(--bg-light);color:var(--text-light);backdrop-filter:blur(20px)}
+#top:has(#theme:checked) #viewer{background:var(--bg-dark);color:var(--text-dark)}
 #viewer::backdrop{background:rgba(3,5,11,.85)}
-.field{display:block;margin:0 0 20px;font-weight:600;font-size:16px}
-.field input,.field textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--text);font:400 17px 'Figtree',system-ui,sans-serif;backdrop-filter:blur(12px)}
-.field textarea{resize:vertical}
-.field input:focus-visible,.field textarea:focus-visible,.send:focus-visible{outline:3px solid #8F7CFF;outline-offset:2px}
-.send{border:0;cursor:pointer;font-family:inherit}
-.send:disabled{opacity:.6;cursor:wait}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="top" style="font-family:'Figtree',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden">
+<div id="top">
 
-<div class="mesh" style="padding-bottom:40px">
 <header>
-<a class="brand" href="#home" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;padding:8px 0">Aan Roams</a>
+<a class="brand" href="#home">Aan Roams</a>
 <nav>
-<a class="navlink" href="https://www.youtube.com/@AanRoams" aria-label="YouTube" title="YouTube"><svg class="ico" style="width:24px;height:24px;display:inline-block;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a>
-<a class="navlink" href="https://www.instagram.com/aanroams" aria-label="Instagram" title="Instagram"><svg class="ico" style="width:24px;height:24px;display:inline-block;vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg></a>
-<details class="menu"><summary>Menu</summary><div class="panel">
 <a class="navlink" href="#home">Home</a>
 <a class="navlink" href="#profile">Profile</a>
 <a class="navlink" href="#gallery">Gallery</a>
+<a class="navlink" href="#contact">Contact</a>
+<details class="menu"><summary>More</summary><div class="panel">
 <a class="navlink" href="#places">Places</a>
 <a class="navlink" href="#people">People</a>
 <a class="navlink" href="#moments">Moments</a>
-<a class="navlink" href="#contact">Contact</a>
 <a class="navlink" href="account.html">Owner login</a>
 </div></details>
 <input id="theme" type="checkbox" style="position:absolute;opacity:0;width:1px;height:1px;margin:0">
 <script>try{var s=localStorage.getItem('aan-theme');document.getElementById('theme').checked=s?s==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}</script>
 <label class="theme-toggle" for="theme">
-  <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Dark</span>
-  <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2 V4.5 M12 19.5 V22 M2 12 H4.5 M19.5 12 H22 M5 5 L6.8 6.8 M17.2 17.2 L19 19 M19 5 L17.2 6.8 M6.8 17.2 L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Light</span>
+  <span class="to-dark">🌙 Dark</span>
+  <span class="to-light">☀️ Light</span>
 </label>
 </nav>
 </header>
 
 <!-- HOME / HERO SECTION -->
-<section id="home" style="max-width:1300px;margin:0 auto;padding:48px clamp(20px,5vw,56px) 64px;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-<div style="flex:1 1 440px;min-width:0">
-<h1 style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-weight:300;font-size:clamp(44px,6.5vw,82px);line-height:1.06;letter-spacing:-0.025em">Life is a journey, and I’m filming it.</h1>
-<p style="margin:28px 0 38px;max-width:480px;font-size:21px;color:var(--muted)">Follow along for places, people and everyday moments.</p>
+<section id="home">
+<div>
+<h1>Life is a journey, and I’m filming it.</h1>
+<p>Follow along for places, people and everyday moments.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <a class="btn-holo" href="#contact">Get in touch</a>
 <a class="btn-ghost" href="#gallery">Explore Gallery</a>
 </div>
 </div>
-<div id="holoWrap" style="flex:1 1 440px;min-width:0;--mx:50%;--my:50%">
-<div class="holo" id="holo" style="transform:perspective(1000px) rotateX(0deg) rotateY(0deg)">
-<svg viewBox="0 0 640 360" style="position:absolute;top:0;left:0;width:100%;height:100%;transform:translate(calc((var(--mx) - 50%) * -0.06),calc((var(--my) - 50%) * -0.06)) scale(1.06);transition:transform .25s ease-out" role="img" aria-label="Landscape route">
+<div id="holoWrap">
+<div class="holo" id="holo">
+<svg viewBox="0 0 640 360" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.6" role="img" aria-label="Landscape route">
 <circle cx="500" cy="80" r="26" fill="#FFFFFF" fill-opacity="0.75"></circle>
 <path d="M0 250 C 120 210, 220 260, 340 235 S 540 200, 640 230 L 640 360 L 0 360 Z" fill="#FFFFFF" fill-opacity="0.28"></path>
-<path d="M0 290 C 140 255, 260 305, 380 280 S 560 262, 640 285 L 640 360 L 0 360 Z" fill="#FFFFFF" fill-opacity="0.4"></path>
-<path d="M 60 268 C 130 262, 150 200, 230 205 S 330 250, 400 215 S 500 150, 580 160" fill="none" stroke="#1D2840" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"></path>
-<circle cx="60" cy="268" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
-<circle cx="230" cy="205" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
-<circle cx="400" cy="215" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
-<circle cx="580" cy="160" r="7" fill="#FFFFFF" stroke="#1D2840" stroke-width="2.5"></circle>
+<path d="M 60 268 C 130 262, 150 200, 230 205 S 330 250, 400 215 S 500 150, 580 160" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"></path>
+<circle cx="60" cy="268" r="7" fill="#FFFFFF" stroke="#000" stroke-width="2"></circle>
+<circle cx="230" cy="205" r="7" fill="#FFFFFF" stroke="#000" stroke-width="2"></circle>
+<circle cx="400" cy="215" r="7" fill="#FFFFFF" stroke="#000" stroke-width="2"></circle>
+<circle cx="580" cy="160" r="7" fill="#FFFFFF" stroke="#000" stroke-width="2"></circle>
 </svg>
-<p style="position:absolute;left:26px;bottom:20px;margin:0;color:#1D2840;font-weight:600;font-size:18px">The first film is on its way</p>
+<p style="position:relative;margin:0;color:#fff;font-weight:600;font-size:18px;text-shadow:0 2px 10px rgba(0,0,0,0.5)">The first film is on its way</p>
 </div>
 </div>
 </section>
-</div>
 
 <!-- PROFILE SECTION -->
-<section id="profile" class="section-pad">
-<div style="display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center">
+<section id="profile">
+<div id="profile-section">
 <div>
-<div id="profile-photo" style="width:180px;height:180px;border-radius:50%;background:var(--holo);background-size:cover;background-position:center;box-shadow:0 20px 40px rgba(0,0,0,.15)"></div>
+<div id="profile-photo"></div>
 </div>
-<div style="flex:1 1 500px;min-width:0">
-<h2 class="section-title" style="margin-bottom:16px">About Aan</h2>
-<p id="profile-tagline" style="font-size:22px;font-weight:600;color:var(--muted);margin:0 0 20px">Travel filmmaker</p>
-<p id="profile-about" style="font-size:19px;margin:0 0 28px;white-space:pre-line">Life is a journey, and I’m filming it. I’m just getting started with travel filmmaking. The idea is simple: live life fully and capture all of it.</p>
+<div>
+<h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 16px 0">About Aan</h2>
+<p id="profile-tagline" style="font-size:20px;font-weight:600;color:var(--accent-primary);margin:0 0 20px 0">Travel filmmaker</p>
+<p id="profile-about" style="font-size:18px;line-height:1.7;margin:0 0 28px 0;white-space:pre-line">Life is a journey, and I’m filming it. I’m just getting started with travel filmmaking. The idea is simple: live life fully and capture all of it.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <a class="btn-holo" href="https://www.youtube.com/@AanRoams">YouTube</a>
 <a class="btn-ghost" href="https://www.instagram.com/aanroams">Instagram</a>
 </div>
 </div>
 </div>
-<div id="profile-details" style="margin-top:48px;max-width:700px"></div>
+<div id="profile-details" style="margin-top:40px;max-width:800px"></div>
 </section>
 
 <!-- STORIES / CATEGORIES SECTION -->
-<section style="max-width:1300px;margin:0 auto;padding:72px clamp(20px,5vw,56px)">
-<h2 class="section-title">What you’ll see here</h2>
-<div style="display:flex;flex-wrap:wrap;gap:36px">
-<div id="places" class="col" style="flex:1 1 300px;min-width:0">
-<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#places" style="text-decoration:none">Places →</a></h3>
-<p id="story_places" style="margin:0 0 20px;color:var(--muted)">Streets, stations, viewpoints and the roads in between.</p>
+<section id="stories">
+<h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 40px 0">What you’ll see here</h2>
+<div class="story-grid">
+<div id="places" class="story-card">
+<h3 style="margin:0 0 12px 0;font-size:24px"><a href="#places" style="text-decoration:none">Places →</a></h3>
+<p id="story_places" style="margin:0;color:var(--muted-light)">Streets, stations, viewpoints and the roads in between.</p>
 </div>
-<div id="people" class="col" style="flex:1 1 300px;min-width:0">
-<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#people" style="text-decoration:none">People →</a></h3>
-<p id="story_people" style="margin:0 0 20px;color:var(--muted)">The ones I meet along the way, and the stories they carry.</p>
+<div id="people" class="story-card">
+<h3 style="margin:0 0 12px 0;font-size:24px"><a href="#people" style="text-decoration:none">People →</a></h3>
+<p id="story_people" style="margin:0;color:var(--muted-light)">The ones I meet along the way, and the stories they carry.</p>
 </div>
-<div id="moments" class="col" style="flex:1 1 300px;min-width:0">
-<h3 style="margin:16px 0 12px;font-family:'Outfit',system-ui,sans-serif;font-weight:500;font-size:28px"><a href="#moments" style="text-decoration:none">Everyday moments →</a></h3>
-<p id="story_moments" style="margin:0 0 20px;color:var(--muted)">Quiet mornings, long walks and the small details that make a place feel real.</p>
+<div id="moments" class="story-card">
+<h3 style="margin:0 0 12px 0;font-size:24px"><a href="#moments" style="text-decoration:none">Everyday moments →</a></h3>
+<p id="story_moments" style="margin:0;color:var(--muted-light)">Quiet mornings, long walks and the small details that make a place feel real.</p>
 </div>
 </div>
 </section>
 
 <!-- GALLERY SECTION -->
-<section id="gallery" class="section-pad">
-<h2 class="section-title">Gallery</h2>
-<p id="gallery-status" role="status" style="font-weight:600;margin-bottom:24px"></p>
-<div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:24px"></div>
+<section id="gallery">
+<h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 16px 0">Gallery</h2>
+<p id="gallery-status" role="status" style="font-weight:600;margin-bottom:32px;color:var(--muted-light)"></p>
+<div id="grid"></div>
 </section>
 
 <!-- CONTACT SECTION -->
-<section id="contact" class="section-pad" style="max-width:900px">
-<h2 class="section-title">Get in touch</h2>
-<p style="font-size:20px;color:var(--muted);margin-bottom:32px">Send a message and say hello: a place to visit, a story to share or an idea for a film.</p>
-<form id="contact-form" style="background:var(--glass);padding:36px;border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(20px)">
+<section id="contact">
+<div style="text-align:center;max-width:600px;margin:0 auto 40px">
+<h2 style="font-size:clamp(32px,4vw,48px);margin:0 0 16px 0">Get in touch</h2>
+<p style="font-size:18px;color:var(--muted-light);margin:0">Send a message and say hello: a place to visit, a story to share or an idea for a film.</p>
+</div>
+<form id="contact-form">
 <label class="field">Name<input name="name" autocomplete="name" required></label>
 <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
 <label class="field">Message<textarea name="message" maxlength="2000" rows="5" required></textarea></label>
-<button class="btn-holo send" type="submit">Send message</button>
-<p id="contact-status" role="status" style="min-height:1.6em;margin:18px 0 0;font-weight:600"></p>
+<button class="btn-holo send" type="submit" style="width:100%">Send message</button>
+<p id="contact-status" role="status" style="min-height:1.6em;margin:18px 0 0;font-weight:600;text-align:center"></p>
 </form>
 </section>
 
-<!-- FOOTER -->
-<footer style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,56px) 64px;font-size:16px;color:var(--muted)">© 2026 Aan Roams</footer>
+<footer>
+© 2026 Aan Roams. All rights reserved.
+</footer>
 
 </div>
 
 <!-- PHOTO VIEWER MODAL -->
 <dialog id="viewer" aria-label="Photo viewer">
-<div style="padding:24px;text-align:center">
+<div style="padding:30px;text-align:center">
 <div id="stage" style="overflow:auto;height:60vh"><img id="big" alt="Enlarged photo" style="display:block;margin:0 auto"></div>
 <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
 <button id="zout" aria-label="Zoom out" class="btn-ghost send" type="button" style="padding:8px 20px">−ovat</button>
@@ -153,13 +144,13 @@
 <button id="zin" aria-label="Zoom in" class="btn-ghost send" type="button" style="padding:8px 20px">+</button>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:20px">
-<label>Size <select id="size" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)"></select></label>
+<label>Size <select id="size" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:transparent;color:inherit"></select></label>
 <button type="button" id="save" class="btn-holo send">Download</button>
 <button type="button" id="close" class="btn-ghost send">Close</button>
 </div>
 <p id="note" role="status" style="margin:12px 0 0"></p>
 <div style="max-width:600px;margin:24px auto 0;text-align:left">
-<h3 style="font-size:24px;margin-bottom:16px">Comments</h3>
+<h3 style="font-size:22px;margin-bottom:16px">Comments</h3>
 <div id="comments" style="margin-bottom:20px"></div>
 <form id="say">
 <label class="field">Your name<input name="who" maxlength="60" required></label>
@@ -198,8 +189,8 @@
     var detailsEl = document.getElementById('profile-details');
     (d.details || '').split('\n').forEach(function (line) {
       if (!line.trim()) return;
-      var p = document.createElement('p');
-      p.className = 'col';
+      var p = document.createElement('div');
+      p.style.cssText = 'padding:16px;background:rgba(255,255,255,0.4);border-left:4px solid var(--accent-primary);border-radius:8px;margin-bottom:12px;font-weight:500';
       p.textContent = line;
       detailsEl.appendChild(p);
     });
@@ -293,7 +284,7 @@
       list.textContent = r.data.length ? '' : 'No comments yet.';
       r.data.forEach(function (c) {
         var p = document.createElement('p');
-        p.style.cssText = 'white-space:pre-line;overflow-wrap:anywhere';
+        p.style.cssText = 'white-space:pre-line;overflow-wrap:anywhere;padding:10px;background:rgba(0,0,0,0.05);border-radius:8px;margin-bottom:8px';
         p.textContent = c.name + ', ' + new Date(c.created_at).toLocaleDateString() + '\n' + c.comment;
         list.appendChild(p);
       });
@@ -323,7 +314,7 @@
       var el = document.createElement(video ? 'video' : 'img');
       el.src = bucket.getPublicUrl(f.name).data.publicUrl;
       if (video) { el.controls = true; el.preload = 'metadata'; } else { el.alt = 'Photo from Aan Roams'; el.loading = 'lazy'; }
-      el.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--glass)';
+      el.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px';
       var box = document.createElement('div');
       box.appendChild(el);
       if (!video) {
